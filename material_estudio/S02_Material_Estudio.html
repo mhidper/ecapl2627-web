@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economía Aplicada (UPO 2026-27) · S02 · Especialización y ventaja comparativa</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+  :root {
+    --bg-deep: #04101c;
+    --bg-navy: #07192b;
+    --bg-card: rgba(10, 31, 51, 0.88);
+    --bg-card-hover: rgba(14, 42, 68, 0.95);
+    --gold: #f0b429;
+    --gold-light: #ffd166;
+    --gold-dim: rgba(240, 180, 41, 0.16);
+    --cyan: #38bdf8;
+    --neon-cyan: #00f2fe;
+    --neon-gold: #ffbe0b;
+    --neon-green: #00f5d4;
+    --neon-pink: #ff2a85;
+    --cyan-dim: rgba(56, 189, 248, 0.14);
+    --green: #34d399;
+    --green-dim: rgba(52, 211, 153, 0.15);
+    --coral: #fb7185;
+    --text-main: #f1f5f9;
+    --text-soft: #cbd5e1;
+    --text-muted: #8faec4;
+    --border-subtle: rgba(143, 174, 196, 0.16);
+    --border-gold: rgba(240, 180, 41, 0.42);
+    --font-display: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(circle at 15% 15%, #0c2b47 0%, #061829 50%, #030c16 100%);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.68;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(4, 16, 28, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--gold), #d97706);
+    color: #04101c; font-family: var(--font-display); font-weight: 700;
+    font-size: 14px; padding: 6px 12px; border-radius: 8px; letter-spacing: 0.05em;
+  }
+  .brand-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--text-main); }
+  .brand-sub { font-size: 12.5px; color: var(--text-muted); }
+  .guiding-pill {
+    background: var(--gold-dim); border: 1px solid var(--border-gold); color: var(--gold-light);
+    padding: 6px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-top {
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--cyan); padding: 7px 14px; border-radius: 8px; font-size: 13px;
+    font-weight: 600; text-decoration: none; cursor: pointer; transition: all 0.2s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-top:hover { background: rgba(56, 189, 248, 0.24); transform: translateY(-1px); }
+  .btn-top.gold { background: var(--gold); border-color: var(--gold); color: #04101c; }
+  .btn-top.gold:hover { background: var(--gold-light); }
+
+  /* LAYOUT */
+  .app-layout { display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - 61px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: rgba(5, 19, 33, 0.88); border-right: 1px solid var(--border-subtle);
+    padding: 20px 16px 40px 16px; overflow-y: auto; height: calc(100vh - 61px);
+    position: sticky; top: 61px;
+  }
+  .sidebar-section-title {
+    font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--gold); margin: 18px 8px 8px 8px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sidebar-section-title:first-child { margin-top: 4px; }
+  .part-banner {
+    background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--neon-cyan);
+    padding: 8px 10px; margin: 8px 4px 10px 4px; border-radius: 0 8px 8px 0;
+    font-size: 12px; color: var(--text-soft);
+  }
+  .session-link {
+    display: flex; flex-direction: column; gap: 3px; padding: 10px 12px;
+    border-radius: 10px; margin-bottom: 6px; text-decoration: none;
+    border: 1px solid transparent; transition: all 0.18s ease;
+    background: transparent; color: var(--text-main);
+  }
+  .session-link:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(143, 174, 196, 0.2); }
+  .session-link.active {
+    background: linear-gradient(135deg, rgba(240, 180, 41, 0.16), rgba(56, 189, 248, 0.10));
+    border-color: var(--border-gold); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  }
+  .session-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+  }
+  .session-badge-ready {
+    background: rgba(52, 211, 153, 0.18); color: var(--green);
+    border: 1px solid rgba(52, 211, 153, 0.4); padding: 1px 7px;
+    border-radius: 99px; font-size: 10px; font-weight: 600;
+  }
+  .session-name { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text-main); line-height: 1.3; }
+  .session-topic { font-size: 11.5px; color: var(--text-muted); }
+
+  /* MAIN CONTENT */
+  .main-area { padding: 28px 38px 60px 38px; max-width: 1220px; width: 100%; margin: 0 auto; }
+
+  /* SESSION HERO */
+  .session-hero {
+    background: linear-gradient(135deg, rgba(11, 37, 58, 0.92), rgba(7, 22, 38, 0.95));
+    border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 30px;
+    margin-bottom: 24px; position: relative; overflow: hidden;
+  }
+  .session-hero::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--neon-cyan), var(--green));
+  }
+  .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .pill {
+    font-family: var(--font-mono); font-size: 11.5px; padding: 4px 11px;
+    border-radius: 99px; background: rgba(255, 255, 255, 0.07);
+    color: var(--text-soft); border: 1px solid var(--border-subtle);
+  }
+  .pill.gold { background: var(--gold-dim); color: var(--gold-light); border-color: var(--border-gold); }
+  .pill.cyan { background: var(--cyan-dim); color: var(--neon-cyan); border-color: rgba(0, 242, 254, 0.35); }
+  .pill.green { background: var(--green-dim); color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+  .hero-title { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.18; margin-bottom: 10px; color: #fff; }
+  .hero-subtitle { font-size: 16px; color: var(--text-soft); max-width: 940px; }
+
+  /* NEWSPAPER CLIPPING CARD (ETAPA 1) */
+  .newspaper-box {
+    background: linear-gradient(180deg, rgba(12, 32, 52, 0.95) 0%, rgba(6, 18, 30, 0.98) 100%);
+    border: 1px solid rgba(240, 180, 41, 0.45);
+    border-top: 5px solid var(--gold);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.42);
+  }
+  .newspaper-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-bottom: 2px solid rgba(255,255,255,0.12); padding-bottom: 10px; margin-bottom: 14px;
+  }
+  .newspaper-brand {
+    font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .newspaper-tag {
+    font-family: var(--font-mono); font-size: 11px; background: var(--gold); color: #04101c;
+    padding: 3px 9px; border-radius: 4px; font-weight: 700; text-transform: uppercase;
+  }
+  .newspaper-headline {
+    font-family: var(--font-serif); font-size: 31px; font-weight: 700; line-height: 1.18; color: #fff; margin-bottom: 12px;
+  }
+  .newspaper-headline mark {
+    background: rgba(240, 180, 41, 0.22); color: var(--gold-light); padding: 0 6px; border-radius: 4px;
+  }
+  .newspaper-lead {
+    font-size: 16.5px; color: #dbe7f3; border-left: 3px solid var(--neon-cyan); padding-left: 14px; margin-bottom: 16px;
+  }
+  .newspaper-cols {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; font-size: 14.5px; color: var(--text-soft);
+  }
+
+  /* TABS */
+  .tabs-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;
+  }
+  .tab-btn {
+    background: rgba(10, 31, 51, 0.7); border: 1px solid var(--border-subtle);
+    color: var(--text-soft); font-family: var(--font-display); font-size: 14px;
+    font-weight: 600; padding: 10px 18px; border-radius: 10px; cursor: pointer;
+    transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .tab-btn:hover { background: var(--bg-card-hover); color: #fff; }
+  .tab-btn.active {
+    background: var(--gold); color: #04101c; border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(240, 180, 41, 0.3);
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS & STUDY CONTENT */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 16px; padding: 24px 28px; margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  }
+  .card h2 {
+    font-family: var(--font-display); font-size: 23px; color: var(--gold-light);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+  }
+  .card h3 { font-family: var(--font-display); font-size: 18px; color: var(--neon-cyan); margin: 18px 0 8px 0; }
+  .card p { color: var(--text-soft); margin-bottom: 14px; font-size: 15.5px; }
+  .card ul, .card ol { margin: 10px 0 16px 22px; color: var(--text-soft); font-size: 15px; }
+  .card li { margin-bottom: 8px; }
+  .street-hook {
+    background: linear-gradient(135deg, rgba(240, 180, 41, 0.12), rgba(0, 242, 254, 0.08));
+    border-left: 4px solid var(--gold); padding: 18px 22px;
+    border-radius: 0 12px 12px 0; margin: 14px 0 18px 0;
+  }
+  .street-hook-title {
+    font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--gold); margin-bottom: 6px; font-weight: 700;
+  }
+  .evidence-box {
+    background: rgba(0, 242, 254, 0.08); border-left: 4px solid var(--neon-cyan);
+    padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 16px 0;
+  }
+  .evidence-title {
+    font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--neon-cyan); margin-bottom: 6px; font-weight: 700;
+  }
+  .formula-box {
+    background: rgba(4, 16, 28, 0.85); border: 1px solid rgba(240, 180, 41, 0.35);
+    border-radius: 12px; padding: 16px 22px; margin: 16px 0; text-align: center;
+    font-family: var(--font-mono); font-size: 16px; color: var(--gold-light);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .stat-box {
+    background: rgba(4, 16, 28, 0.65); border: 1px solid var(--border-subtle);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .stat-num { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1.1; margin-bottom: 6px; }
+  .stat-label { font-size: 13.5px; color: var(--text-soft); }
+  .stat-source { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+
+  .deck-frame-wrap {
+    background: #020810; border: 1px solid var(--border-gold); border-radius: 14px;
+    overflow: hidden; position: relative; aspect-ratio: 16 / 9; width: 100%;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+  .deck-frame-wrap iframe { width: 100%; height: 100%; border: none; }
+
+  .sim-controls {
+    background: rgba(4, 16, 28, 0.75); border: 1px solid var(--border-subtle);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .control-group { margin-bottom: 16px; }
+  .control-group:last-child { margin-bottom: 0; }
+  .control-label {
+    display: flex; justify-content: space-between; font-size: 13.5px;
+    font-weight: 600; color: var(--text-main); margin-bottom: 6px;
+  }
+  .control-val { font-family: var(--font-mono); color: var(--gold); }
+  input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+  .preset-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .preset-btn {
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-subtle);
+    color: var(--text-soft); padding: 6px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--gold-dim); border-color: var(--gold); color: var(--gold-light);
+  }
+
+  .whatif-row { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(143,174,196,0.18); }
+  .whatif-label { font-size: 12.5px; color: var(--neon-green); font-weight: 600; margin-bottom: 8px; font-family: var(--font-mono); }
+  .preset-btn.whatif {
+    background: rgba(0, 245, 212, 0.08); border-color: rgba(0, 245, 212, 0.3); color: var(--neon-green);
+  }
+  .preset-btn.whatif:hover { background: rgba(0, 245, 212, 0.18); border-color: var(--neon-green); }
+
+  .quiz-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 18px;
+  }
+  .quiz-q { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .quiz-option-btn {
+    background: rgba(4, 16, 28, 0.7); border: 1px solid var(--border-subtle);
+    color: var(--text-soft); padding: 12px 14px; border-radius: 10px;
+    text-align: left; font-size: 14px; cursor: pointer; transition: all 0.18s ease;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .quiz-option-btn:hover { border-color: var(--neon-cyan); color: #fff; }
+  .quiz-option-btn.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: #fff; font-weight: 600; }
+  .quiz-option-btn.wrong { background: rgba(251, 113, 133, 0.16); border-color: var(--coral); color: var(--coral); }
+  .quiz-feedback {
+    margin-top: 12px; padding: 12px 16px; border-radius: 10px;
+    background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
+    color: var(--text-main); font-size: 14px; display: none;
+  }
+
+  .data-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  .data-table th, .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+  .data-table th { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--gold); background: rgba(4, 16, 28, 0.6); }
+  .data-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: rgba(4, 16, 28, 0.9); border: 1px solid var(--border-gold);
+    padding: 12px 20px; border-radius: 12px; margin-top: 10px;
+  }
+  .timer-display { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--gold); }
+
+  /* Glosario emergente */
+  .gloss {
+    border-bottom: 1px dashed rgba(56, 189, 248, 0.5);
+    cursor: help; position: relative; color: #e2e8f0;
+  }
+  .gloss:hover { color: var(--cyan); }
+  .gloss-pop {
+    display: none; position: absolute; bottom: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%); z-index: 300;
+    background: rgba(7, 25, 43, 0.97); border: 1px solid var(--cyan);
+    border-radius: 10px; padding: 12px 16px; width: 310px;
+    font-size: 13px; font-family: var(--font-sans); font-weight: 400;
+    color: var(--text-soft); line-height: 1.55;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+  }
+  .gloss-pop .gloss-term { display: block; font-family: var(--font-display); font-weight: 700; color: var(--cyan); font-size: 14px; margin-bottom: 4px; }
+  .gloss.open .gloss-pop { display: block; }
+
+  /* Estilos Mapa Neón embebido */
+  .eu-context path { fill: rgba(14, 40, 66, 0.82); stroke: rgba(0, 242, 254, 0.32); stroke-width: 1.1; }
+  .eu-origin { fill: rgba(0, 242, 254, 0.42); stroke: var(--neon-cyan); stroke-width: 2.4; }
+  .eu-target { fill: rgba(255, 190, 11, 0.55); stroke: var(--neon-gold); stroke-width: 2.4; }
+  .eu-flow { fill: none; stroke: var(--neon-gold); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 6 6; opacity: 0.95; }
+  .eu-flow-pink { fill: none; stroke: var(--neon-pink); stroke-width: 3.0; stroke-linecap: round; stroke-dasharray: 7 5; opacity: 0.95; }
+  .badge-bg { fill: rgba(5, 19, 31, 0.95); stroke: var(--neon-gold); stroke-width: 1.6; }
+  .badge-title { fill: var(--neon-gold); font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-anchor: middle; }
+  .badge-pct { fill: #ffffff; font-family: var(--font-display); font-size: 13px; font-weight: 600; text-anchor: middle; }
+
+  @media (max-width: 980px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .main-area { padding: 20px 18px 50px 18px; }
+    .gloss-pop { left: 0; transform: none; width: 260px; }
+  }
+
+  .ricardo-portrait-card {
+    display: flex; gap: 22px; align-items: center;
+    background: radial-gradient(circle at 20% 50%, rgba(240, 180, 41, 0.12) 0%, rgba(7, 25, 43, 0.95) 75%);
+    border: 1px solid var(--border-gold); border-radius: 16px; padding: 20px 24px; margin: 20px 0;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+  .ricardo-img-wrap {
+    width: 120px; height: 155px; border-radius: 10px; overflow: hidden;
+    border: 2px solid var(--gold); flex-shrink: 0; box-shadow: 0 0 16px rgba(240, 180, 41, 0.35);
+  }
+  .ricardo-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+
+/* === CARTOGRAFÍA NEÓN OFICIAL (EUROPA SLIDE 13) === */
+.wm-country {
+  fill: rgba(11, 37, 58, 0.08);
+  stroke: rgba(143, 174, 196, 0.11);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.map-dark-panel {
+  background: radial-gradient(circle at 55% 45%, rgba(7, 24, 42, 0.94) 0%, rgba(3, 11, 20, 0.98) 100%);
+  border: 1px solid rgba(0, 242, 254, 0.28);
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: 0 16px 45px rgba(0,0,0,0.65), 0 0 35px rgba(0,242,254,0.12);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eu-africa-context path {
+  fill: rgba(7, 22, 34, 0.65);
+  stroke: rgba(94, 194, 198, 0.16);
+  stroke-width: 0.8;
+}
+.eu-context path {
+  fill: rgba(12, 32, 52, 0.75);
+  stroke: rgba(94, 194, 198, 0.24);
+  stroke-width: 1.0;
+  transition: fill .4s ease, stroke .4s ease;
+}
+.eu-target {
+  fill: rgba(18, 48, 76, 0.85);
+  stroke: rgba(0, 242, 254, 0.45);
+  stroke-width: 1.5;
+  transition: fill .5s ease, stroke .5s ease, filter .5s ease;
+}
+.eu-origin {
+  fill: rgba(0, 242, 254, 0.22);
+  stroke: var(--neon-cyan);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 14px rgba(0, 242, 254, 0.5));
+}
+path.eu-target.active-auto {
+  fill: rgba(255, 190, 11, 0.32) !important;
+  stroke: var(--neon-gold) !important;
+  stroke-width: 2.6 !important;
+  filter: drop-shadow(0 0 18px rgba(255, 190, 11, 0.75)) !important;
+}
+path.eu-target.active-danger {
+  fill: rgba(255, 42, 133, 0.35) !important;
+  stroke: var(--neon-pink) !important;
+  stroke-width: 2.8 !important;
+  filter: drop-shadow(0 0 20px rgba(255, 42, 133, 0.85)) !important;
+}
+.eu-sea-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  fill: rgba(143, 174, 196, 0.28);
+  font-weight: 600;
+  pointer-events: none;
+}
+.eu-country-label {
+  font-family: var(--f-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: rgba(200, 225, 245, 0.75);
+  text-anchor: middle;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}
+.eu-country-label.esp {
+  fill: var(--neon-cyan);
+  font-size: 13px;
+  filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.6));
+}
+.eu-mode-layer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease, transform .45s ease;
+  transform: translateY(6px);
+}
+.eu-mode-layer.layer-on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.eu-flow-auto {
+  fill: none;
+  stroke: var(--neon-gold);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 7 6;
+  filter: drop-shadow(0 0 10px rgba(255, 190, 11, 0.85));
+  animation: flowDash 1.2s linear infinite;
+}
+.eu-plant-label {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #fff;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.9));
+}
+.eu-flow-gas {
+  fill: none;
+  stroke: var(--neon-pink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 8 5;
+  filter: drop-shadow(0 0 12px rgba(255, 42, 133, 0.95));
+  animation: flowDash 0.9s linear infinite;
+}
+.eu-badge-rect {
+  fill: rgba(5, 19, 31, 0.94);
+  backdrop-filter: blur(8px);
+}
+.eu-badge-rect.auto {
+  stroke: var(--neon-gold);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 8px 20px rgba(255,190,11,0.25));
+}
+.eu-badge-rect.sevilla {
+  stroke: #00f5d4;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 8px 20px rgba(0,245,212,0.25));
+}
+.eu-badge-rect.danger {
+  stroke: var(--neon-pink);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 8px 20px rgba(255,42,133,0.3));
+}
+.eu-badge-t1 {
+  font-family: var(--f-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--neon-gold);
+}
+.eu-badge-t2 {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  fill: rgba(220, 235, 245, 0.85);
+}
+</style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">UPO · 26/27</span>
+      <div>
+        <div class="brand-title">Economía Aplicada · Material de Estudio y Micro-Apps</div>
+        <div class="brand-sub">Sesión 2 · Epígrafe 1.2 · Especialización y ventaja comparativa</div>
+      </div>
+    </div>
+    <div class="guiding-pill">
+      <span>🧭 Pregunta guía:</span>
+      <strong>«¿De qué vive España y de qué vivirá?»</strong>
+    </div>
+    <div class="top-actions">
+      <a class="btn-top" href="../index.html">
+        ← Volver al Portal del Curso
+      </a>
+      <a class="btn-top gold" href="../presentaciones_html/S02_Especializacion_y_Ventaja_Comparativa.html" target="_blank">
+        ▶ Abrir Presentación S02 (Aula)
+      </a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- SIDEBAR DE NAVEGACIÓN RÁPIDA -->
+    <aside class="sidebar">
+      <div class="sidebar-section-title">
+        <span>PARTE I · TEMAS 1 Y 2</span>
+        <span>TEMA 1</span>
+      </div>
+      <div class="part-banner">
+        <strong>Mirar hacia fuera desde la experiencia española:</strong> el objeto de estudio es la teoría internacional; España actúa como lente.
+      </div>
+
+      <a class="session-link" href="S01_Material_Estudio.html">
+        <div class="session-meta">
+          <span>SESIÓN 01 · Sem. 1</span>
+          <span class="session-badge-ready">● Publicada</span>
+        </div>
+        <div class="session-name">Sesión 0 + 1.1 Grandes rasgos de la economía internacional</div>
+        <div class="session-topic">Brecha de precios CORE · Gravedad · Mapas Neón</div>
+      </a>
+
+      <a class="session-link active" href="S02_Material_Estudio.html">
+        <div class="session-meta">
+          <span>SESIÓN 02 · Sem. 2</span>
+          <span class="session-badge-ready">● Activa</span>
+        </div>
+        <div class="session-name">1.2 La especialización y los beneficios del comercio</div>
+        <div class="session-topic">Smith · Ricardo (Greta y Carlos) · Escala · Precios relativos</div>
+      </a>
+
+      <div class="sidebar-section-title" style="margin-top:22px;">
+        <span>ÍNDICE DE ESTA SESIÓN S02</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:4px 6px;font-size:13px;">
+        <a href="#sec-1" style="color:var(--text-soft);text-decoration:none;">1. Smith y las 3 fuentes de especialización</a>
+        <a href="#sec-2" style="color:var(--text-soft);text-decoration:none;">2. Ricardo: el modelo de Greta y Carlos</a>
+        <a href="#sec-3" style="color:var(--text-soft);text-decoration:none;">3. Autarquía vs. Frontera de Consumo</a>
+        <a href="#sec-4" style="color:var(--text-soft);text-decoration:none;">4. Formación de precios y shocks (Gas ruso)</a>
+        <a href="#sec-5" style="color:var(--text-soft);text-decoration:none;">5. La lente española y sevillana (Cartuja vs. Cerro)</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+      <section class="session-hero">
+        <div class="hero-eyebrow">
+          <span class="pill gold">SESIÓN 02 · SEMANA 2</span>
+          <span class="pill cyan">🧩 Epígrafe 1.2 · Tema 1</span>
+          <span class="pill">📚 Texto Original Espejo (Ref: CORE Econ Cap. 18.3–18.4)</span>
+          <span class="pill green">📊 ANFAC · DataComex · PCT Cartuja · Eurostat</span>
+        </div>
+        <h1 class="hero-title">1.2 La especialización y los beneficios del comercio</h1>
+        <p class="hero-subtitle">
+          Documento de estudio autónomo en espejo con la presentación de clase: de la división del trabajo de Adam Smith y las economías de escala al modelo de la ventaja comparativa de David Ricardo (Greta y Carlos), los mecanismos de precios relativos y el Laboratorio de Micro-Apps.
+        </p>
+      </section>
+
+      <!-- ETAPA 1 Y 2: NOTICIA GANCHO EN FORMATO PERIÓDICO + CLIFFHANGER -->
+      <section class="newspaper-box">
+        <div class="newspaper-header">
+          <div class="newspaper-brand">
+            <span>CINCO DÍAS · EL PAÍS ECONOMÍA</span>
+            <span class="newspaper-tag">Noticia Gancho de la Sesión 2</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);">INDUSTRIA Y COMERCIO EXTERIOR · INFORME ANFAC / DATACOMEX</div>
+        </div>
+        <h2 class="newspaper-headline">
+          España consolida el segundo puesto como <mark>mayor fabricante de automóviles</mark> de Europa: ensambla 2,25 millones de vehículos y <mark>exporta el 89 %</mark>, con Alemania y Francia a la cabeza
+        </h2>
+        <p class="newspaper-lead">
+          Pese a contar con una ventaja natural evidente para el turismo de sol y el sector agroalimentario, las 16 factorías instaladas en España (Vigo, Martorell, Zaragoza, Valencia, Palencia, Vitoria) destinan casi 9 de cada 10 vehículos al mercado exterior. Más del 92 % se vende en Europa y Alemania —líder tecnológico e industrial del continente— compra cientos de miles de coches fabricados en plantas españolas.
+        </p>
+        <div class="newspaper-cols">
+          <div>
+            <strong>1. Lo que vemos en la calle (La paradoja aparente):</strong> Si observamos el clima y los recursos naturales de la Península Ibérica, parecería lógico pensar que España debería dedicarse exclusivamente al turismo y la agricultura. Sin embargo, el automóvil supone más del 13 % de nuestras exportaciones de bienes y polos como el <strong>Parque Científico y Tecnológico Cartuja en Sevilla</strong> emplean a <strong>25.000 trabajadores</strong> facturando más de <strong>2.000 millones de euros</strong> en ingeniería avanzada.
+          </div>
+          <div>
+            <strong>2. Las 3 incógnitas que resolvemos en esta sesión:</strong>
+            <br>• <em>Incógnita 1 (El misterio de Alemania):</em> Si Alemania tiene mayor productividad absoluta en ingeniería y manufactura que España, ¿por qué le interesa comprarnos automóviles en lugar de fabricarlos todos allí?
+            <br>• <em>Incógnita 2 (El precio justo):</em> ¿Cómo se forma el precio relativo internacional entre dos economías distintas para que ambas ganen?
+            <br>• <em>Incógnita 3 (Riesgos y ajustes):</em> ¿Qué ocurre cuando una economía se hiperespecializa y sufre un shock geopolítico (gas ruso en Alemania) o tecnológico (textil en el Cerro del Águila en Sevilla)?
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL DE LECTURA CORE -->
+      <section class="core-panel" style="margin:24px 0;padding:22px 28px;background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.25);border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <span style="font-size:22px;">📖</span>
+          <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#6ee7b7;margin:0;">Lectura de referencia — CORE Econ</h3>
+        </div>
+        <p style="color:var(--text-soft);font-size:15px;line-height:1.6;margin-bottom:14px;">
+          Esta sesión desarrolla con texto propio los modelos de <strong style="color:#6ee7b7;">CORE Econ — <em>La Economía</em>, Capítulo 18 (§§ 18.3 y 18.4)</strong> y del <strong>Capítulo 1 (§ 1.8, Greta y Carlos)</strong>: división del trabajo, ventaja absoluta frente a ventaja comparativa, Frontera Factible de Producción y expansión de la Frontera de Consumo.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a href="https://books.core-econ.org/the-economy-v1/book/es/text/18.html" target="_blank" rel="noopener"
+             style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.45);border-radius:10px;color:#6ee7b7;font-family:var(--font-display);font-weight:600;font-size:14px;text-decoration:none;">
+            Abrir Capítulo 18 en CORE Econ (Gratuito)
+          </a>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);">Secciones 18.3–18.4 (y repaso 1.8) · ~35 min de lectura</span>
+        </div>
+      </section>
+
+      <!-- TABS NAVIGATION -->
+      <nav class="tabs-bar">
+        <button class="tab-btn active" onclick="switchTab('tab-estudio', this)">
+          📖 1. Texto de Estudio Completo (Espejo de la Clase)
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab-lab', this)">
+          🎛️ 2. Espacio de Micro-Apps Interactivas (Ricardo en vivo)
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab-aula', this)">
+          📽️ 3. Presentación en HTML (15 Slides)
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab-quiz', this)">
+          ⚡ 4. Autoevaluación en Tiempo Real
+        </button>
+        <button class="tab-btn" onclick="switchTab('tab-evaluacion', this)">
+          ✍️ 5. Cierre en Papel (15 min)
+        </button>
+      </nav>
+
+      <!-- TAB 1: MATERIAL DE ESTUDIO RIGUROSO (100% PROPIO Y ORIGINAL) -->
+      <section id="tab-estudio" class="tab-panel active">
+
+        <!-- SECCIÓN 1 -->
+        <div class="card" id="sec-1">
+          <h2>1. ¿Por qué nadie fabrica su propio teléfono móvil? División del trabajo y fuentes de la especialización</h2>
+          <p>
+            Si observas cualquier objeto que tienes ahora mismo sobre tu mesa —desde tu teléfono móvil o tu ordenador portátil hasta la ropa que vistes o el café que tomas por la mañana—, comprobarás un hecho económico fundamental: <strong>ya no vivimos en un mundo de autosuficiencia</strong>. Ninguna persona, comarca ni nación moderna produce por sí sola todo lo que consume. La razón última de esta organización social parte de un principio básico de la ciencia económica: <strong>los recursos productivos (nuestro tiempo, el capital físico, la tierra fértil y el conocimiento técnico) son limitados</strong>.
+          </p>
+          <p>
+            En 1776, <strong>Adam Smith</strong> inauguró la economía moderna en <em>La riqueza de las naciones</em> señalando que el mayor progreso en la capacidad productiva del trabajo humano procede de la <em class="gloss" onclick="toggleGloss(this)">división técnica del trabajo<span class="gloss-pop"><span class="gloss-term">División del trabajo (Adam Smith, 1776)</span>Fragmentación de un proceso productivo complejo en tareas específicas realizadas por trabajadores o regiones especializadas, multiplicando la destreza y ahorrando tiempos muertos.</span></em>. Sin embargo, Smith formuló inmediatamente un segundo teorema igual de importante: <strong>«la división del trabajo está limitada por el tamaño del mercado»</strong>. Un artesano o una fábrica en una isla aislada sin comercio no puede dedicarse a fabricar únicamente mil tornillos o mil ejes de transmisión al día si no existe un mercado exterior amplio donde cambiar ese excedente por alimentos, energía y vestido. Especialización y mercado son las dos caras de una misma moneda.
+          </p>
+
+          <h3>Las tres fuentes de la eficiencia al especializarse (CORE Econ, § 18.3)</h3>
+          <p>
+            ¿Por qué concentrarnos en un número reducido de actividades nos vuelve mucho más productivos que intentar fabricarlo todo? La teoría económica identifica tres motores complementarios:
+          </p>
+          <ul>
+            <li>
+              <strong>1. Aprender haciendo (<em class="gloss" onclick="toggleGloss(this)">learning by doing<span class="gloss-pop"><span class="gloss-term">Learning by doing (Aprender haciendo)</span>Mejora continua de la productividad y reducción del coste unitario que se adquiere a medida que los trabajadores y las empresas acumulan experiencia práctica repitiendo y perfeccionando una tarea (Arrow, 1962).</span></em>):</strong> A medida que las personas y las organizaciones se concentran en una tarea específica, desarrollan destrezas tácitas, rutinas organizativas e innovaciones incrementales. Por ejemplo, Alemania no lidera la maquinaria industrial o los vehículos de gama alta por ningún privilegio climático, sino porque ha acumulado durante más de un siglo capital humano, centros de formación dual y experiencia técnica. Del mismo modo, España es hoy el segundo mayor productor europeo de automóviles porque sus 16 plantas llevan siete décadas perfeccionando la logística y el ensamblaje industrial.
+            </li>
+            <li>
+              <strong>2. Diferencias en dotaciones naturales y entorno medioambiental:</strong> Las regiones difieren en la calidad del suelo, el régimen de lluvias, las horas de radiación solar o los yacimientos minerales. Esta fuente explica por qué Andalucía tiene una ventaja natural extraordinaria en el olivar o en la generación eléctrica fotovoltaica y termosolar. Pero, como demuestra nuestra noticia de portada, <strong>las ventajas naturales no agotan el mapa de la especialización moderna</strong>.
+            </li>
+            <li>
+              <strong>3. <em class="gloss" onclick="toggleGloss(this)">Economías de escala<span class="gloss-pop"><span class="gloss-term">Economías de escala</span>Reducción del coste medio por unidad producida a medida que aumenta el volumen total de producción de una planta o empresa, al repartir elevados costes fijos (I+D, matricería, robótica) entre muchas más unidades.</span></em> y <em class="gloss" onclick="toggleGloss(this)">economías de aglomeración<span class="gloss-pop"><span class="gloss-term">Economías de aglomeración</span>Ganancias de productividad y reducción de costes que obtienen las empresas al situarse cerca unas de otras en un mismo polo geográfico (cluster), compartiendo talento especializado, proveedores e ideas (Marshall, 1890; Krugman, 1991).</span></em>:</strong> En la industria y en los servicios tecnológicos modernos, poner en marcha una línea de producción exige costes fijos gigantescos (diseño de software, robots de soldadura, laboratorios). Si produces pocas unidades, cada unidad sale carísima; si produces cientos de miles para todo el mercado mundial, el coste unitario se desploma. El ejemplo extremo de escala física es la factoría de <strong>Boeing en Everett (Washington, EE. UU.)</strong>, el edificio con mayor volumen del planeta (<strong>13,3 millones de metros cúbicos</strong>), donde se concentra la producción mundial de grandes aeronaves. En el ámbito del conocimiento y los «bits», esa misma fuerza opera como <strong>economías de aglomeración</strong>: en Sevilla, el <strong>Parque Científico y Tecnológico Cartuja (PCT Cartuja)</strong> concentra ya a más de <strong>25.000 trabajadores cualificados</strong> y supera los <strong>2.000 millones de euros de facturación anual</strong> en ingeniería, biotecnología y servicios digitales porque la proximidad entre empresas e investigadores acelera la innovación.
+            </li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <div class="card" id="sec-2">
+          <h2>2. La revolución de David Ricardo (1817): el modelo de Greta y Carlos</h2>
+          <div class="ricardo-portrait-card">
+            <div class="ricardo-img-wrap">
+              <img src="data:image/jpeg;base64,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" alt="David Ricardo (1772-1823) por Thomas Phillips" />
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Retrato histórico · Pensamiento Económico Clásico</div>
+              <h3 style="font-family:var(--font-display);font-size:22px;color:#fff;margin-bottom:6px">David Ricardo (Londres, 1772 – Gatcombe Park, 1823)</h3>
+              <p style="font-size:14.5px;color:var(--text-soft);margin-bottom:0;line-height:1.55">
+                En su obra cumbre <em>On the Principles of Political Economy and Taxation</em> (1817), Ricardo formuló la <strong>Ley de la Ventaja Comparativa</strong>, uno de los teoremas más bellos y contraintuitivos de la ciencia económica: demostró matemáticamente que dos economías siempre ganan comerciando entre sí, incluso si una de ellas es absolutamente superior y más productiva en todas las industrias.
+              </p>
+            </div>
+          </div>
+          <p>
+            Hasta principios del siglo XIX predominaba la intuición de Adam Smith: parecía obvio que un país debía exportar aquello en lo que era absolutamente más productivo que los demás (<em class="gloss" onclick="toggleGloss(this)">ventaja absoluta<span class="gloss-pop"><span class="gloss-term">Ventaja absoluta</span>Capacidad de un productor o país para fabricar una mayor cantidad de un bien que otro productor utilizando exactamente la misma cantidad de recursos (o empleando menos horas de trabajo por unidad).</span></em>) e importar aquello en lo que el otro país era absolutamente mejor. Pero en 1817 el economista británico <strong>David Ricardo</strong> planteó en sus <em>Principios de economía política y tributación</em> una pregunta mucho más profunda y desafiante —que es exactamente nuestra <strong>Incógnita 1 sobre Alemania y España</strong>—: <strong>¿qué ocurre si un país o un individuo es más productivo que otro en absolutamente todos los bienes? ¿Desaparece entonces toda razón para comerciar?</strong>
+          </p>
+          <p>
+            Para demostrar por qué la respuesta es un rotundo <strong>no</strong>, analicemos paso a paso el modelo canónico de <strong>Greta y Carlos</strong> (presentado en clase y en CORE Econ). Imaginemos que Greta y Carlos viven en dos islas separadas. En este laboratorio teórico aplicamos tres supuestos limpios:
+          </p>
+          <ol>
+            <li>Existe un único factor productivo escaso: el <strong>tiempo de trabajo</strong>. Tanto Greta como Carlos disponen de <strong>2.000 horas de trabajo al año</strong>.</li>
+            <li>Solo se producen y consumen dos bienes necesarios para vivir: <strong>manzanas (unidades)</strong> y <strong>trigo (toneladas)</strong>.</li>
+            <li>La tecnología productiva de cada isla es fija y presenta rendimientos constantes por hora trabajada.</li>
+          </ol>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Productor</th>
+                <th>Horas disponibles</th>
+                <th>Producción máxima si dedica 100 % a Manzanas</th>
+                <th>Producción máxima si dedica 100 % a Trigo</th>
+                <th>Equivalencia en gráficos CORE Econ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--neon-cyan)">Greta</strong></td>
+                <td>2.000 h</td>
+                <td><strong>1.250 manzanas</strong> (0,625 M/hora)</td>
+                <td><strong>50 toneladas de trigo</strong> (0,025 t/hora)</td>
+                <td>12.500 manzanas ó 10.000 unidades de trigo</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--neon-gold)">Carlos</strong></td>
+                <td>2.000 h</td>
+                <td><strong>1.000 manzanas</strong> (0,500 M/hora)</td>
+                <td><strong>20 toneladas de trigo</strong> (0,010 t/hora)</td>
+                <td>10.000 manzanas ó 4.000 unidades de trigo</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Paso 1 · Análisis de la Ventaja Absoluta</h3>
+          <p>
+            Si comparamos ambas filas en bruto, el diagnóstico de ventaja absoluta es inmediato: <strong>Greta tiene ventaja absoluta en la producción de ambos bienes</strong>. Con las mismas 2.000 horas anuales, Greta es capaz de cosechar más manzanas que Carlos (1.250 > 1.000, un 25 % más) y también mucho más trigo que Carlos (50 > 20, un 150 % más). Si nos guiásemos por el sentido común superficial, concluiríamos que Greta no necesita a Carlos para nada (igual que podríamos pensar que Alemania no necesita comprar coches ensamblados en España).
+          </p>
+
+          <h3>Paso 2 · El Coste de Oportunidad y la Tasa Marginal de Transformación (TMT)</h3>
+          <p>
+            El golpe de genio de David Ricardo consistió en cambiar la pregunta: la cuestión económica relevante no es quién produce más en términos absolutos, sino <strong>a qué tiene que renunciar internamente cada productor cuando decide fabricar una unidad adicional de un bien</strong>. Eso es el <em class="gloss" onclick="toggleGloss(this)">coste de oportunidad<span class="gloss-pop"><span class="gloss-term">Coste de oportunidad</span>Cantidad de otros bienes o servicios a la que hay que renunciar para obtener una unidad adicional de un bien determinado. En la FPP lineal coincide con su pendiente o Tasa Marginal de Transformación (TMT).</span></em>, que geométricamente equivale a la pendiente de la <em class="gloss" onclick="toggleGloss(this)">Frontera de Posibilidades de Producción (FPP)<span class="gloss-pop"><span class="gloss-term">Frontera de Posibilidades de Producción (FPP)</span>Curva o recta que muestra todas las combinaciones máximas de dos bienes que una economía puede producir utilizando plenamente sus recursos y su tecnología disponible.</span></em>, denominada técnicamente <strong>Tasa Marginal de Transformación (TMT)</strong>:
+          </p>
+
+          <div class="formula-box">
+            Coste de oportunidad de 1 t de Trigo = (Producción máxima de Manzanas) / (Producción máxima de Trigo)
+          </div>
+
+          <div class="grid-2">
+            <div class="stat-box" style="border-color:rgba(0,242,254,0.4)">
+              <div style="font-family:var(--font-mono);color:var(--neon-cyan);font-size:12px;text-transform:uppercase;margin-bottom:6px;">Cálculo interno en la Isla de Greta</div>
+              <p style="font-size:14.5px;margin-bottom:8px;">
+                • <strong>Producir 1 tonelada de trigo</strong> obliga a Greta a renunciar a:<br>
+                <code style="color:var(--neon-cyan);font-size:16px;">1.250 manzanas / 50 t = 25 manzanas</code>
+              </p>
+              <p style="font-size:14.5px;margin-bottom:0;">
+                • <strong>Producir 1 manzana</strong> obliga a Greta a renunciar a:<br>
+                <code style="color:var(--text-muted);font-size:15px;">50 t / 1.250 manzanas = 0,04 toneladas de trigo</code>
+              </p>
+            </div>
+
+            <div class="stat-box" style="border-color:rgba(240,180,41,0.4)">
+              <div style="font-family:var(--font-mono);color:var(--gold);font-size:12px;text-transform:uppercase;margin-bottom:6px;">Cálculo interno en la Isla de Carlos</div>
+              <p style="font-size:14.5px;margin-bottom:8px;">
+                • <strong>Producir 1 tonelada de trigo</strong> obliga a Carlos a renunciar a:<br>
+                <code style="color:var(--text-muted);font-size:15px;">1.000 manzanas / 20 t = 50 manzanas</code>
+              </p>
+              <p style="font-size:14.5px;margin-bottom:0;">
+                • <strong>Producir 1 manzana</strong> obliga a Carlos a renunciar a:<br>
+                <code style="color:var(--gold);font-size:16px;">20 t / 1.000 manzanas = 0,02 toneladas de trigo</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="evidence-box" style="margin-top:18px;">
+            <div class="evidence-title">🎯 Identificación de la Ventaja Comparativa</div>
+            <p style="margin-bottom:0;">
+              Al comparar ambos sacrificios relativos, el resultado es cristalino:<br>
+              1. <strong>Greta tiene <em class="gloss" onclick="toggleGloss(this)">ventaja comparativa<span class="gloss-pop"><span class="gloss-term">Ventaja comparativa (Ricardo, 1817)</span>Un productor o país tiene ventaja comparativa en la producción de un bien si su coste de oportunidad de producir ese bien (en términos de otros bienes sacrificados) es menor que el de su socio comercial.</span></em> en el trigo</strong>, porque producir 1 tonelada le cuesta sacrificar solo <strong>25 manzanas</strong>, frente a las <strong>50 manzanas</strong> que tendría que sacrificar Carlos (25 < 50).<br>
+              2. <strong>Carlos tiene ventaja comparativa en las manzanas</strong>, porque producir 1 manzana le cuesta renunciar únicamente a <strong>0,02 toneladas de trigo</strong>, la mitad que las <strong>0,04 toneladas</strong> a las que renuncia Greta (0,02 < 0,04). Aunque Carlos es menos productivo en términos absolutos en ambos cultivos, su desventaja en manzanas es mucho menor.
+            </p>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);margin-bottom:0;">
+            <em>Nota de lectura sobre CORE Econ:</em> Si consultas las figuras del manual CORE Econ (Cap. 18, Fig. 18.14–18.15), verás las mismas proporciones expresadas en unidades escaladas (Greta: 12.500 manzanas ó 10.000 unidades de trigo, pendiente = 1,25; Carlos: 10.000 manzanas ó 4.000 unidades de trigo, pendiente = 2,5). En ambos casos, el coste de oportunidad del trigo en la isla de Carlos es exactamente <strong>el doble</strong> que en la de Greta (50/25 = 2,5/1,25 = 2).
+          </p>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <div class="card" id="sec-3">
+          <h2>3. De la autarquía a la expansión de la Frontera de Consumo: el comercio como juego de suma positiva</h2>
+          <p>
+            Comprobemos ahora con números exactos cómo la especialización según la ventaja comparativa genera lo que los economistas llaman el «milagro del comercio internacional»: aumentar la cantidad total disponible de bienes en el mundo sin añadir ni una sola hora extra de trabajo.
+          </p>
+          <ul>
+            <li>
+              <strong>Situación A · Autarquía (autosuficiencia sin comercio):</strong> Si las islas están incomunicadas, cada habitante está obligado a producir ambos bienes para alimentarse, por lo que su consumo está rígidamente encadenado a su propia FPP. Supongamos que <strong>Greta</strong> dedica el 40 % de su tiempo a las manzanas (500 M) y el 60 % al trigo (30 t), mientras que <strong>Carlos</strong> dedica el 30 % de su tiempo a las manzanas (300 M) y el 70 % al trigo (14 t). En este mundo sin comercio, la producción y el consumo total suman <strong>800 manzanas y 44 toneladas de trigo</strong>.
+            </li>
+            <li>
+              <strong>Situación B · Especialización según la ventaja comparativa:</strong> Ahora ambos deciden aplicar la regla de Ricardo. Greta dedica el 100 % de sus 2.000 horas al trigo (donde tiene menor coste de oportunidad) y cosecha <strong>50 toneladas de trigo</strong>. Carlos dedica el 100 % de sus 2.000 horas a las manzanas y recolecta <strong>1.000 manzanas</strong>. De golpe, la cosecha conjunta de las dos islas sube a <strong>1.000 manzanas (+200) y 50 toneladas de trigo (+6 t)</strong>.
+            </li>
+            <li>
+              <strong>Situación C · Intercambio y expansión de la Frontera de Consumo:</strong> Si acuerdan intercambiar <strong>15 toneladas de trigo por 600 manzanas</strong> (lo que equivale a un precio relativo de intercambio de 1 t de trigo = 40 manzanas):
+              <br>— <strong>Greta</strong> se queda con 35 t de trigo (50 - 15) y recibe 600 manzanas: consume <strong>+100 manzanas y +5 t de trigo más</strong> que en autarquía.
+              <br>— <strong>Carlos</strong> se queda con 400 manzanas (1.000 - 600) y recibe 15 t de trigo: consume <strong>+100 manzanas y +1 t de trigo más</strong> que en autarquía.
+            </li>
+          </ul>
+
+          <div class="street-hook">
+            <div class="street-hook-title">💡 La gran conclusión geométrica (FPP vs. Frontera de Consumo)</div>
+            <p style="margin-bottom:0;color:#fff;">
+              El comercio internacional <strong>no desplaza la frontera de lo que un país puede producir en solitario</strong>, pero sí <strong>desplaza hacia fuera su Frontera Factible de Consumo</strong>. Gracias al intercambio, tanto Greta como Carlos alcanzan cestas de consumo situadas por encima de sus propias FPP —niveles de bienestar y utilidad (curvas de indiferencia más altas) que en autarquía eran físicamente inalcanzables—. Por eso el comercio internacional no es un juego de suma cero, sino un <strong>juego de suma positiva</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 4 -->
+        <div class="card" id="sec-4">
+          <h2>4. El mecanismo de los precios relativos, la Ley del Precio Único y los shocks de oferta</h2>
+          <p>
+            Con esto podemos resolver nuestra <strong>Incógnita 2</strong>: ¿cómo se determinan los precios en el comercio internacional y por qué en nuestro ejemplo 1 tonelada de trigo se cambiaba por 35 o 40 manzanas?
+          </p>
+          <p>
+            La clave reside en comprender que <strong>el coste de oportunidad en autarquía actúa como el «precio interno» de cada economía</strong>:
+          </p>
+          <ul>
+            <li>En su isla, a <strong>Greta</strong> fabricar 1 t de trigo le cuesta renunciar a 25 manzanas. Por tanto, Greta jamás aceptará vender trigo al exterior por menos de <strong>25 manzanas/t</strong> (su suelo mínimo).</li>
+            <li>En su isla, a <strong>Carlos</strong> fabricar su propia tonelada de trigo le cuesta sacrificar 50 manzanas. Por tanto, Carlos jamás aceptará comprar trigo importado si le piden más de <strong>50 manzanas/t</strong> (su techo máximo).</li>
+          </ul>
+
+          <div class="formula-box">
+            Condición de comercio mutuamente beneficioso: &nbsp; 25 manzanas/t &nbsp; ≤ &nbsp; P* (Precio internacional del trigo) &nbsp; ≤ &nbsp; 50 manzanas/t
+          </div>
+
+          <p>
+            Cualquier <em class="gloss" onclick="toggleGloss(this)">relación real de intercambio<span class="gloss-pop"><span class="gloss-term">Términos de intercambio (Precios relativos)</span>Precio relativo al que se intercambian las exportaciones de un país por sus importaciones en el mercado mundial. Cuanto más se acerque el precio mundial al coste de oportunidad del socio, mayor parte de la ganancia se lleva nuestro país.</span></em> situada dentro de ese corredor —por ejemplo, P^* = 35 manzanas/t (donde Greta gana +10 M/t sobre su coste de 25 y Carlos ahorra 15 M/t frente a su coste de 50) o P^* = 40 manzanas/t— genera incentivos estrictos para que ambas partes firmen el intercambio. Además, en ausencia de barreras artificiales y ajustando por el coste de transporte (como vimos en la Sesión 1 con la brecha t), el arbitraje comercial empuja hacia la <strong>Ley del Precio Único</strong>, tal como observamos hoy al comparar el precio de un mismo producto en plataformas globales como Amazon entre distintos países europeos.
+          </p>
+
+          <h3>Cuando la naturaleza o la geopolítica golpean: shocks y vulnerabilidad estratégica</h3>
+          <p>
+            Ahora bien, los precios relativos y las ventajas comparativas <strong>no están tallados en piedra</strong>; actúan como un sistema dinámico de señales que se altera bruscamente cuando cambia la oferta. Si una tormenta o una plaga de langostas destruye la mitad de los manzanos o de los trigales de Greta, la escasez encarece inmediatamente el bien dañado y modifica los costes de oportunidad de toda la economía.
+          </p>
+          <p>
+            Esta sensibilidad explica nuestra <strong>Incógnita 3</strong> sobre los riesgos de la hiperespecialización sin diversificación estratégica. El caso histórico más contundente de la Europa contemporánea fue la <strong>dependencia energética de Alemania respecto a Rusia</strong>:
+          </p>
+          <div class="grid-2">
+            <div class="stat-box" style="border-color:rgba(251,113,133,0.45)">
+              <div class="stat-num" style="color:var(--coral)">De 10 € a &gt;300 €/MWh</div>
+              <div class="stat-label">
+                <strong>El shock del gas ruso (2021–2022):</strong> Durante décadas, Alemania se especializó en industria intensiva en energía importando gas ruso muy barato (5–10 €/MWh) por gasoducto. Cuando Moscú utilizó el suministro como arma geopolítica, el precio se multiplicó por más de 30, desencadenando un <strong>efecto dominó</strong>: ↑ Gas → ↑ Electricidad → ↑ Fertilizantes → ↑ Alimentos, empujando a la industria alemana a la recesión.
+              </div>
+            </div>
+            <div class="stat-box" style="border-color:rgba(52,211,153,0.45)">
+              <div class="stat-num" style="color:var(--green)">GNL + Renovables</div>
+              <div class="stat-label">
+                <strong>La resiliencia por diversificación en España:</strong> A diferencia de Centroeuropa, España había invertido en una red de <strong>plantas de regasificación de Gas Natural Licuado (GNL)</strong> capaz de recibir buques metaneros de decenas de países distintos, combinada con un fuerte despliegue solar y eólico. Diversificar proveedores evita que la especialización se convierta en rehén de un monopolio extranjero.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 5 -->
+        <div class="card" id="sec-5">
+          <h2>5. La lente española y sevillana: del automóvil y Cartuja al ajuste del Cerro del Águila</h2>
+          <p>
+            Ya tenemos todas las piezas teóricas y empíricas para responder por completo al titular de prensa con el que abrimos la sesión:
+          </p>
+          <ol>
+            <li>
+              <strong>Por qué Alemania nos compra coches (Ricardo en acción):</strong> Aunque la economía alemana disfrute de una ventaja absoluta tecnológica e industrial en numerosísimas ramas manufactureras, su tiempo de ingeniería y su capital altamente especializado tienen un <strong>coste de oportunidad altísimo</strong> si se dedican a ensamblar vehículos compactos, utilitarios y comerciales ligeros. A Alemania le resulta mucho más rentable concentrar sus recursos en maquinaria de ultra-precisión, bienes de equipo pesados y vehículos de gama alta, e <strong>importar masivamente los automóviles fabricados en Vigo, Martorell, Zaragoza, Valencia, Palencia o Vitoria</strong>. Y gracias a ese mercado europeo (que absorbe el 89 % de la producción española), nuestras plantas alcanzan la escala óptima de cientos de miles de unidades.
+            </li>
+            <li>
+              <strong>Por qué los aranceles a los componentes son un tiro en el pie:</strong> En la industria automotriz actual, un vehículo no se fabrica de principio a fin bajo un mismo techo: es el resultado de una cadena internacional donde las piezas y motores cruzan las fronteras hasta cuatro y cinco veces antes del montaje final. Cuando un gobierno impone aranceles del 25 % a los componentes procedentes de sus socios vecinos (como ocurrió en Norteamérica entre EE. UU., Canadá y México, o con los aranceles a las lavadoras importadas), multiplica los costes en cada cruce fronterizo y encarece la producción de sus propias fábricas nacionales.
+            </li>
+            <li>
+              <strong>El lado humano del ajuste y la creación de nuevas ventajas (Cerro del Águila vs. Cartuja en Sevilla):</strong> Aunque el modelo de Ricardo demuestra que el comercio libre amplía la Frontera de Consumo del país en su conjunto, ese beneficio agregado convive con <strong>costes sociales muy concentrados</strong> en los sectores que pierden ventaja comparativa. En la propia ciudad de <strong>Sevilla</strong> tenemos los dos espejos de la globalización a pocos kilómetros de distancia: por un lado, el barrio del <strong>Cerro del Águila</strong> albergó durante décadas históricas fábricas textiles (como Hytasa) que no pudieron competir en costes con la apertura al textil asiático; el cierre de aquellas naves dejó trabajadores desplazados y prejubilados a los 50 años cuyas destrezas específicas eran difíciles de reciclar de un día para otro. Por otro lado, la misma Sevilla demostró que la ventaja comparativa es dinámica: transformó el recinto de la Expo'92 en el <strong>Parque Científico y Tecnológico Cartuja</strong>, donde hoy 25.000 profesionales exportan ingeniería, software e I+D al resto del mundo.
+            </li>
+          </ol>
+
+          <!-- MAPA NEÓN EMBEBIDO EN EL DOCUMENTO DE ESTUDIO -->
+          <div style="background:rgba(4,16,28,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:18px;margin-top:16px;">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:8px;">
+              🗺️ Cartografía Oficial Neón · Especialización Automotriz, Polo Cartuja (Sevilla) y Shock Energético Europeo
+            </div>
+            <div style="max-width:740px;margin:0 auto;">
+              <svg id="euromap2" viewBox="0 0 740 540" width="100%" height="100%" style="max-height:550px;overflow:visible">
+  <defs>
+    <filter id="neon-glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="neon-glow-gold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="neon-glow-pink" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <!-- Contexto marítimo y rótulos geográficos base -->
+  <text x="35" y="260" class="eu-sea-label" transform="rotate(-25 35 260)">OCÉANO ATLÁNTICO</text>
+  <text x="360" y="450" class="eu-sea-label">MAR MEDITERRÁNEO</text>
+  <text x="440" y="60" class="eu-sea-label">MAR DEL NORTE</text>
+  <g class="eu-africa-context">
+    <path id="eu-mar" data-name="Morocco" d="M 243.8 493.1 L 252.6 505.4 L 254.0 517.0 L 262.0 537.0 L 268.2 541.0 L 263.9 548.3 L 233.4 551.4 L 222.9 558.3 L 209.4 559.9 L 208.4 573.6 L 181.2 580.8 L 172.3 590.0 L 153.3 594.9 L 130.0 597.6 L 92.4 611.0 L 92.6 632.2 L 89.1 632.2 L 89.6 641.7 L 75.2 642.3 L 67.7 646.3 L 57.1 646.3 L 48.7 644.0 L 29.1 645.9 L 21.6 659.7 L 14.3 661.0 L 3.3 683.0 L -29.0 701.7 L -36.7 725.4 L -46.2 733.0 L -49.0 739.1 L -101.9 740.5 L -100.8 732.6 L -91.8 728.0 L -84.2 719.1 L -85.7 713.3 L -77.7 701.1 L -64.8 690.1 L -56.9 687.4 L -50.8 677.2 L -50.2 667.9 L -41.8 657.1 L -26.3 650.6 L -11.5 632.5 L 0.6 625.4 L 22.2 623.4 L 40.6 611.2 L 52.3 606.3 L 71.7 591.2 L 65.9 568.4 L 74.7 552.4 L 77.8 542.6 L 92.8 529.9 L 133.4 513.4 L 156.3 481.6 L 173.4 481.7 L 187.5 490.0 L 209.6 488.6 L 233.7 492.9 L 243.8 493.1 Z" />
+    <path id="eu-dza" data-name="Algeria" d="M 92.2 636.9 L 92.4 611.0 L 130.0 597.6 L 153.3 594.9 L 172.3 590.0 L 181.2 580.8 L 208.4 573.6 L 209.4 559.9 L 222.9 558.3 L 233.4 551.4 L 263.9 548.3 L 268.2 541.0 L 262.0 537.0 L 254.0 517.0 L 252.6 505.4 L 243.8 493.1 L 266.2 482.5 L 291.4 479.1 L 306.1 471.1 L 328.5 465.1 L 367.9 461.6 L 406.4 460.0 L 418.2 462.9 L 440.1 455.1 L 465.0 455.0 L 474.5 459.6 L 490.4 458.4 L 485.6 468.5 L 489.3 487.1 L 483.9 503.0 L 469.5 513.7 L 471.6 527.9 L 490.6 539.2 L 490.8 543.7 L 505.1 551.2 L 515.1 584.4 L 522.6 600.4 L 523.9 608.8 L 519.8 623.5 L 521.5 631.7 L 518.5 641.4 L 520.5 652.5 L 511.3 659.9 L 525.1 672.6 L 525.9 680.1 L 534.2 689.8 L 545.1 686.6 L 563.5 694.7 L 573.7 705.5 L 493.9 738.0 L 426.5 771.2 L 393.7 778.6 L 367.9 780.3 L 367.6 769.6 L 342.3 762.1 L 336.8 754.2 L 92.2 636.9 Z" />
+    <path id="eu-tun" data-name="Tunisia" d="M 515.1 584.4 L 505.1 551.2 L 490.8 543.7 L 490.6 539.2 L 471.6 527.9 L 469.5 513.7 L 483.9 503.0 L 489.3 487.1 L 485.6 468.5 L 490.4 458.4 L 515.7 450.4 L 532.0 452.8 L 531.3 462.8 L 551.1 455.5 L 552.7 459.3 L 541.1 468.9 L 540.9 478.0 L 549.0 482.8 L 545.9 499.6 L 530.6 509.2 L 535.0 519.6 L 547.1 519.9 L 552.9 528.9 L 561.8 531.9 L 560.5 546.3 L 549.1 551.6 L 542.0 557.6 L 526.0 564.7 L 528.4 572.4 L 526.4 580.1 L 515.1 584.4 Z" />
+  </g>
+  <g class="eu-context">
+    <path id="eu-bel" data-name="Belgium" d="M 437.7 152.8 L 435.0 169.6 L 429.0 170.5 L 426.4 184.2 L 406.1 173.1 L 394.1 175.0 L 367.0 153.4 L 356.2 153.0 L 352.9 144.2 L 371.5 139.2 L 388.6 141.2 L 410.1 135.9 L 424.9 147.0 L 437.7 152.8 Z" />
+    <path id="eu-nld" data-name="Netherlands" d="M 455.1 83.9 L 459.4 92.8 L 453.6 116.7 L 447.7 126.3 L 433.8 126.3 L 437.7 152.8 L 424.9 147.0 L 410.1 135.9 L 388.6 141.2 L 371.5 139.2 L 383.5 132.2 L 403.9 94.2 L 435.7 83.1 L 455.1 83.9 Z" />
+    <path id="eu-lux" data-name="Luxembourg" d="M 435.0 169.6 L 439.7 175.1 L 438.4 185.8 L 431.6 186.3 L 426.4 184.2 L 429.0 170.5 L 435.0 169.6 Z" />
+    <path id="eu-che" data-name="Switzerland" d="M 517.7 232.0 L 518.6 236.1 L 515.0 241.8 L 525.6 246.0 L 537.4 246.7 L 535.6 256.1 L 525.3 260.0 L 508.1 257.1 L 503.1 266.3 L 492.0 267.0 L 487.9 263.4 L 474.9 271.1 L 463.7 272.2 L 453.7 267.3 L 445.7 257.3 L 434.5 260.9 L 434.9 250.5 L 451.9 237.5 L 451.2 231.6 L 461.8 233.7 L 468.2 229.8 L 488.0 229.9 L 492.7 224.8 L 517.7 232.0 Z" />
+    <path id="eu-aut" data-name="Austria" d="M 689.6 217.9 L 687.8 227.5 L 674.7 227.6 L 679.2 232.7 L 671.5 247.6 L 667.1 251.5 L 646.7 252.1 L 635.0 257.3 L 582.5 249.6 L 577.3 241.5 L 554.2 245.6 L 551.5 249.9 L 537.4 246.7 L 525.6 246.0 L 515.0 241.8 L 518.6 236.1 L 517.7 232.0 L 524.7 230.7 L 536.5 237.2 L 539.8 231.0 L 560.3 232.0 L 577.0 227.8 L 588.1 228.5 L 595.4 233.3 L 597.6 229.4 L 594.3 214.0 L 602.6 211.0 L 610.8 200.0 L 628.1 207.7 L 641.2 197.9 L 649.4 196.1 L 667.5 203.4 L 678.4 202.2 L 689.2 206.7 L 687.3 209.7 L 689.6 217.9 Z" />
+    <path id="eu-cze" data-name="Czechia" d="M 643.9 145.2 L 655.0 153.3 L 672.4 155.4 L 670.9 162.3 L 683.6 167.4 L 687.0 161.0 L 703.0 163.8 L 705.2 171.5 L 722.5 173.0 L 733.2 185.0 L 726.3 185.0 L 722.7 189.4 L 717.3 190.5 L 715.8 196.0 L 711.3 197.1 L 710.7 199.3 L 702.8 201.8 L 692.5 201.4 L 689.2 206.7 L 678.4 202.2 L 667.5 203.4 L 649.4 196.1 L 641.2 197.9 L 628.1 207.7 L 610.8 200.0 L 597.7 189.6 L 585.8 183.8 L 583.4 173.5 L 579.3 166.1 L 596.2 160.8 L 604.8 154.6 L 621.6 149.7 L 627.4 144.9 L 633.5 147.8 L 643.9 145.2 Z" />
+    <path id="eu-pol" data-name="Poland" d="M 841.0 72.4 L 842.0 84.2 L 848.5 94.2 L 848.4 104.7 L 834.4 110.0 L 841.6 121.9 L 842.0 133.3 L 853.7 155.3 L 851.2 162.2 L 839.7 165.1 L 818.5 185.5 L 824.5 196.4 L 797.3 185.6 L 780.6 189.1 L 769.6 186.6 L 755.8 191.8 L 744.1 183.2 L 734.5 186.5 L 722.5 173.0 L 705.2 171.5 L 703.0 163.8 L 687.0 161.0 L 683.6 167.4 L 670.9 162.3 L 672.4 155.4 L 655.0 153.3 L 643.9 145.2 L 634.4 129.0 L 636.2 120.2 L 630.4 106.4 L 622.0 97.1 L 628.5 90.1 L 623.0 76.6 L 638.9 68.7 L 704.6 46.9 L 727.8 51.6 L 729.6 58.2 L 780.7 61.6 L 823.5 61.2 L 835.4 64.1 L 841.0 72.4 Z" />
+    <path id="eu-dnk" data-name="Denmark" d="M 525.3 43.3 L 510.4 47.5 L 492.8 43.9 L 483.4 28.5 L 482.7 -0.4 L 493.2 -16.8 L 513.7 -18.6 L 521.9 -26.7 L 540.6 -35.0 L 539.8 -19.9 L 533.0 -10.4 L 535.7 -2.4 L 548.4 2.0 L 542.7 12.7 L 535.7 9.6 L 519.0 29.9 L 525.3 43.3 Z M 582.3 11.9 L 589.8 26.0 L 575.8 48.4 L 551.4 32.8 L 548.2 21.2 L 582.3 11.9 Z" />
+    <path id="eu-irl" data-name="Ireland" d="M 150.1 73.6 L 153.9 92.6 L 136.3 115.8 L 95.0 131.0 L 62.1 127.1 L 81.0 100.1 L 68.8 73.2 L 118.1 39.2 L 122.9 53.9 L 118.1 68.4 L 132.5 68.1 L 150.1 73.6 Z" />
+    <path id="eu-svk" data-name="Slovakia" d="M 819.5 194.9 L 813.0 201.2 L 808.5 210.8 L 803.5 213.3 L 778.6 206.0 L 770.9 207.5 L 765.5 213.1 L 754.6 216.0 L 752.0 214.5 L 740.7 218.2 L 731.4 218.9 L 729.6 223.6 L 710.0 226.5 L 689.6 217.9 L 687.3 209.7 L 692.5 201.4 L 702.8 201.8 L 710.7 199.3 L 711.3 197.1 L 715.8 196.0 L 717.3 190.5 L 722.7 189.4 L 726.3 185.0 L 733.2 185.0 L 734.5 186.5 L 744.1 183.2 L 755.8 191.8 L 769.6 186.6 L 780.6 189.1 L 797.3 185.6 L 819.5 194.9 Z" />
+    <path id="eu-hun" data-name="Hungary" d="M 808.5 210.8 L 821.4 217.3 L 823.0 223.6 L 808.8 228.5 L 797.8 244.3 L 783.7 259.9 L 765.0 264.2 L 750.5 263.2 L 724.0 272.6 L 704.7 268.2 L 680.0 255.6 L 675.4 247.9 L 671.5 247.6 L 679.2 232.7 L 674.7 227.6 L 687.8 227.5 L 689.6 217.9 L 710.0 226.5 L 729.6 223.6 L 731.4 218.9 L 740.7 218.2 L 752.0 214.5 L 754.6 216.0 L 765.5 213.1 L 770.9 207.5 L 778.6 206.0 L 803.5 213.3 L 808.5 210.8 Z" />
+    <path id="eu-svn" data-name="Slovenia" d="M 615.7 255.5 L 635.0 257.3 L 646.7 252.1 L 667.1 251.5 L 671.5 247.6 L 675.4 247.9 L 680.0 255.6 L 661.4 261.7 L 659.2 270.9 L 651.1 273.2 L 651.2 279.5 L 642.0 279.1 L 634.1 275.4 L 629.8 279.2 L 613.6 278.4 L 618.8 276.4 L 613.2 266.8 L 615.7 255.5 Z" />
+    <path id="eu-hrv" data-name="Croatia" d="M 680.0 255.6 L 704.7 268.2 L 724.0 272.6 L 732.7 269.2 L 738.3 278.0 L 745.7 284.4 L 736.8 292.8 L 726.2 287.8 L 710.1 288.1 L 690.1 284.4 L 679.3 284.9 L 674.2 289.6 L 665.9 284.4 L 661.0 293.7 L 672.4 304.1 L 677.4 310.9 L 697.0 323.9 L 705.8 332.9 L 726.4 341.1 L 723.8 344.7 L 702.0 336.8 L 688.5 329.0 L 667.2 322.6 L 647.6 306.4 L 652.3 304.8 L 641.7 295.5 L 641.2 288.0 L 626.3 284.4 L 619.1 294.1 L 612.3 286.6 L 613.6 278.4 L 629.8 279.2 L 634.1 275.4 L 642.0 279.1 L 651.2 279.5 L 651.1 273.2 L 659.2 270.9 L 661.4 261.7 L 680.0 255.6 Z" />
+    <path id="eu-swe" data-name="Sweden" d="M 551.0 -68.8 L 561.3 -86.5 L 580.7 -108.0 L 588.4 -146.0 L 573.5 -162.8 L 572.1 -208.1 L 587.2 -241.4 L 610.3 -240.8 L 618.4 -255.2 L 609.9 -267.8 L 646.0 -321.3 L 684.7 -395.2 L 707.1 -395.1 L 713.2 -418.8 L 757.1 -411.9 L 760.5 -440.6 L 774.9 -442.4 L 806.0 -421.0 L 842.3 -391.9 L 842.9 -329.3 L 850.8 -314.0 L 810.7 -303.1 L 788.2 -276.7 L 791.8 -254.0 L 754.8 -225.1 L 709.8 -195.0 L 692.9 -147.5 L 709.4 -124.6 L 731.7 -106.9 L 710.3 -71.8 L 686.1 -64.6 L 677.2 -14.8 L 664.0 12.1 L 635.8 9.3 L 622.6 31.6 L 595.6 32.9 L 588.2 6.3 L 568.8 -26.5 L 551.0 -68.8 Z" />
+  </g>
+  <g class="eu-target-group">
+    <path id="s2-gbr" class="eu-target active-auto" data-name="United Kingdom" d="M 150.1 73.6 L 132.5 68.1 L 118.1 68.4 L 122.9 53.9 L 118.1 39.2 L 137.6 38.1 L 162.5 55.1 L 150.1 73.6 Z M 222.3 85.9 L 225.8 70.5 L 209.8 53.4 L 181.6 48.6 L 176.0 41.2 L 184.5 28.8 L 176.8 21.1 L 164.3 34.3 L 162.9 7.2 L 151.2 -7.4 L 159.6 -37.6 L 177.7 -61.9 L 196.3 -59.5 L 224.4 -62.1 L 199.5 -29.8 L 223.2 -33.8 L 248.7 -33.6 L 242.7 -9.8 L 221.7 15.7 L 245.8 17.5 L 268.4 53.1 L 284.3 57.5 L 298.7 88.0 L 305.3 98.4 L 333.5 103.4 L 330.7 120.0 L 318.8 127.5 L 328.1 140.6 L 307.2 153.7 L 276.0 153.5 L 236.4 160.4 L 225.5 155.5 L 210.1 167.1 L 188.6 164.3 L 172.2 173.7 L 159.9 168.8 L 194.0 142.6 L 214.9 137.2 L 178.3 132.9 L 171.7 122.7 L 196.1 114.8 L 183.3 100.8 L 187.7 83.5 L 222.3 85.9 Z" />
+    <path id="s2-prt" class="eu-target" data-name="Portugal" d="M 84.0 357.5 L 92.5 352.1 L 102.0 349.0 L 107.8 359.4 L 121.6 359.4 L 125.5 356.7 L 139.1 357.4 L 145.6 368.0 L 134.9 373.7 L 134.6 390.0 L 130.8 393.0 L 129.8 402.7 L 119.8 404.4 L 129.1 416.6 L 122.7 429.9 L 130.7 435.9 L 127.5 441.4 L 118.9 448.8 L 120.8 455.4 L 111.5 460.5 L 99.2 457.7 L 87.2 459.9 L 90.7 444.4 L 88.6 432.1 L 78.1 430.2 L 72.6 422.6 L 74.4 409.3 L 83.7 401.8 L 85.4 393.5 L 90.2 381.0 L 89.7 372.2 L 85.1 364.6 L 84.0 357.5 Z" />
+    <path id="s2-ita" class="eu-target active-auto" data-name="Italy" d="M 537.4 246.7 L 551.5 249.9 L 554.2 245.6 L 577.3 241.5 L 582.5 249.6 L 615.7 255.5 L 613.2 266.8 L 618.8 276.4 L 600.3 273.1 L 581.3 281.1 L 582.6 292.2 L 579.8 298.5 L 587.4 309.8 L 609.2 320.8 L 620.9 338.7 L 646.8 355.9 L 665.1 355.8 L 670.8 360.5 L 664.2 364.7 L 702.2 378.6 L 722.1 389.5 L 724.5 393.3 L 720.2 400.7 L 707.3 391.1 L 687.0 387.7 L 677.2 401.0 L 694.1 408.6 L 691.3 419.2 L 681.6 420.4 L 669.2 437.7 L 659.4 439.3 L 659.5 433.1 L 664.3 422.3 L 669.3 418.0 L 653.2 395.8 L 643.5 393.2 L 636.6 384.3 L 621.7 380.5 L 611.6 372.1 L 594.4 370.7 L 576.2 361.2 L 554.9 347.4 L 539.0 335.0 L 531.8 313.5 L 520.2 311.0 L 501.3 303.7 L 490.6 306.7 L 477.1 316.9 L 467.4 318.5 L 470.1 309.0 L 457.5 306.2 L 451.5 289.0 L 459.5 282.2 L 452.7 273.7 L 453.7 267.3 L 463.7 272.2 L 474.9 271.1 L 487.9 263.4 L 492.0 267.0 L 503.1 266.3 L 508.1 257.1 L 525.3 260.0 L 535.6 256.1 L 537.4 246.7 Z M 638.0 434.5 L 655.6 432.8 L 647.3 448.5 L 650.7 454.7 L 645.9 464.8 L 628.0 457.4 L 616.2 455.3 L 583.7 445.2 L 587.0 434.9 L 614.2 436.7 L 638.0 434.5 Z M 497.1 378.1 L 508.7 371.6 L 522.7 386.5 L 519.4 413.6 L 508.9 412.4 L 499.4 419.2 L 490.5 413.8 L 489.6 389.0 L 484.3 377.1 L 497.1 378.1 Z" />
+    <path id="s2-fra" class="eu-target active-auto" data-name="France" d="M 438.4 185.8 L 449.3 192.1 L 482.9 196.6 L 471.1 213.0 L 468.2 229.8 L 461.8 233.7 L 451.2 231.6 L 451.9 237.5 L 434.9 250.5 L 434.5 260.9 L 445.7 257.3 L 453.7 267.3 L 452.7 273.7 L 459.5 282.2 L 451.5 289.0 L 457.5 306.2 L 470.1 309.0 L 467.4 318.5 L 446.3 330.8 L 400.4 324.9 L 366.5 331.9 L 363.9 344.9 L 336.9 347.6 L 310.7 338.0 L 302.2 342.6 L 259.4 332.8 L 250.1 324.4 L 262.1 311.3 L 266.6 266.8 L 242.5 242.7 L 225.4 230.9 L 189.8 221.9 L 187.4 204.6 L 217.6 199.4 L 256.7 205.5 L 249.3 178.2 L 271.3 188.6 L 325.5 169.6 L 332.5 149.2 L 352.9 144.2 L 356.2 153.0 L 367.0 153.4 L 377.9 163.4 L 394.1 175.0 L 406.1 173.1 L 431.6 186.3 L 438.4 185.8 Z M 497.9 341.6 L 512.9 333.3 L 516.9 351.7 L 509.2 368.1 L 498.6 363.8 L 493.2 349.5 L 497.9 341.6 Z" />
+    <path id="s2-deu" class="eu-target active-auto" data-name="Germany" d="M 623.0 76.6 L 628.5 90.1 L 622.0 97.1 L 630.4 106.4 L 636.2 120.2 L 634.4 129.0 L 643.9 145.2 L 633.5 147.8 L 627.4 144.9 L 621.6 149.7 L 604.8 154.6 L 596.2 160.8 L 579.3 166.1 L 583.4 173.5 L 585.8 183.8 L 597.7 189.6 L 610.8 200.0 L 602.6 211.0 L 594.3 214.0 L 597.6 229.4 L 595.4 233.3 L 588.1 228.5 L 577.0 227.8 L 560.3 232.0 L 539.8 231.0 L 536.5 237.2 L 524.7 230.7 L 517.7 232.0 L 492.7 224.8 L 488.0 229.9 L 468.2 229.8 L 471.1 213.0 L 482.9 196.6 L 449.3 192.1 L 438.4 185.8 L 439.7 175.1 L 435.0 169.6 L 437.7 152.8 L 433.8 126.3 L 447.7 126.3 L 453.6 116.7 L 459.4 92.8 L 455.1 83.9 L 459.6 78.2 L 479.1 76.8 L 483.4 82.7 L 499.2 69.5 L 493.9 59.4 L 492.8 43.9 L 510.4 47.5 L 525.3 43.3 L 525.7 53.9 L 549.2 60.2 L 549.0 69.8 L 572.7 64.8 L 585.8 57.4 L 612.0 68.0 L 623.0 76.6 Z" />
+    <path id="s2-esp" class="eu-origin" data-name="Spain" d="M 120.8 455.4 L 118.9 448.8 L 127.5 441.4 L 130.7 435.9 L 122.7 429.9 L 129.1 416.6 L 119.8 404.4 L 129.8 402.7 L 130.8 393.0 L 134.6 390.0 L 134.9 373.7 L 145.6 368.0 L 139.1 357.4 L 125.5 356.7 L 121.6 359.4 L 107.8 359.4 L 102.0 349.0 L 92.5 352.1 L 84.0 357.5 L 85.2 342.3 L 75.7 333.0 L 108.6 317.3 L 137.1 321.2 L 168.4 321.1 L 193.1 324.8 L 212.5 323.7 L 250.1 324.4 L 259.4 332.8 L 302.2 342.6 L 310.7 338.0 L 336.9 347.6 L 363.9 344.9 L 365.1 357.3 L 343.0 371.3 L 313.2 375.7 L 311.1 382.8 L 296.8 394.2 L 287.9 410.9 L 296.9 422.6 L 283.5 431.6 L 278.4 444.6 L 260.9 448.5 L 244.4 463.8 L 192.6 463.7 L 178.1 470.6 L 169.2 478.0 L 157.8 476.4 L 149.2 469.8 L 142.6 458.5 L 120.8 455.4 Z" />
+  </g>
+  <!-- Rótulos base de países para reconocimiento inmediato -->
+  <g class="eu-base-labels">
+    <text x="215" y="415" class="eu-country-label esp">ESPAÑA</text>
+    <text x="96" y="412" class="eu-country-label">PORTUGAL</text>
+    <text x="345" y="275" class="eu-country-label">FRANCIA</text>
+    <text x="535" y="145" class="eu-country-label">ALEMANIA</text>
+    <text x="545" y="360" class="eu-country-label">ITALIA</text>
+    <text x="245" y="115" class="eu-country-label">REINO UNIDO</text>
+  </g>
+  <!-- BEAT 1: CORREDOR DEL AUTOMÓVIL (ESPAÑA -> UE) -->
+  <g id="layer-auto" class="eu-mode-layer layer-on">
+    <path class="eu-flow-auto" d="M 91.4 349.9 Q 280 190 515.5 160.4" />
+    <path class="eu-flow-auto" d="M 339.3 366.2 Q 370 280 349.0 200.6" />
+    <path class="eu-flow-auto" d="M 273.9 362.4 Q 400 360 508.5 279.3" />
+    <path class="eu-flow-auto" d="M 91.4 349.9 Q 155 210 291.6 135.3" />
+    <g class="eu-plant-node" transform="translate(91.4, 349.9)">
+      <circle r="6" fill="#00f2fe" filter="url(#neon-glow-cyan)" />
+      <text x="-12" y="-10" text-anchor="end" class="eu-plant-label">Vigo (Stellantis)</text>
+    </g>
+    <g class="eu-plant-node" transform="translate(339.3, 366.2)">
+      <circle r="6" fill="#00f2fe" filter="url(#neon-glow-cyan)" />
+      <text x="12" y="-8" text-anchor="start" class="eu-plant-label">Martorell (SEAT/VW)</text>
+    </g>
+    <g class="eu-plant-node" transform="translate(273.9, 362.4)">
+      <circle r="5" fill="#00f2fe" filter="url(#neon-glow-cyan)" />
+      <text x="0" y="-12" text-anchor="middle" class="eu-plant-label">Zaragoza</text>
+    </g>
+    <g class="eu-dest-badge" transform="translate(515.5, 120)">
+      <rect x="-85" y="-28" width="170" height="42" rx="10" class="eu-badge-rect auto" />
+      <text x="0" y="-10" text-anchor="middle" class="eu-badge-t1">ALEMANIA · CLIENTE #1</text>
+      <text x="0" y="7" text-anchor="middle" class="eu-badge-t2">2,25 M coches (89 % export.)</text>
+    </g>
+  </g>
+  <!-- BEAT 2: SEVILLA (DEL CERRO DEL ÁGUILA A CARTUJA) -->
+  <g id="layer-sevilla" class="eu-mode-layer layer-on">
+    <g transform="translate(155.1, 449.8)">
+      <circle r="7" fill="#00f5d4" filter="drop-shadow(0 0 14px #00f5d4)" />
+      <circle r="16" fill="none" stroke="#00f5d4" stroke-width="2">
+        <animate attributeName="r" values="7;28" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite" />
+      </circle>
+    </g>
+    <g class="eu-sevilla-badge" transform="translate(265, 475)">
+      <rect x="-95" y="-28" width="190" height="42" rx="10" class="eu-badge-rect sevilla" />
+      <text x="0" y="-10" text-anchor="middle" class="eu-badge-t1" fill="#00f5d4">SEVILLA · RECONVERSIÓN</text>
+      <text x="0" y="7" text-anchor="middle" class="eu-badge-t2">PCT Cartuja: 29.150 empleos</text>
+    </g>
+  </g>
+  <!-- BEAT 3: GAS RUSO VS GNL IBÉRICO -->
+  <g id="layer-energy" class="eu-mode-layer layer-on">
+    <path class="eu-flow-gas" d="M 735 90 Q 640 110 540 140" />
+    <g class="eu-gas-badge" transform="translate(635, 80)">
+      <rect x="-85" y="-26" width="170" height="38" rx="8" class="eu-badge-rect danger" />
+      <text x="0" y="-9" text-anchor="middle" class="eu-badge-t1" fill="#ff2a85">CORTE GAS RUSO (2022)</text>
+      <text x="0" y="7" text-anchor="middle" class="eu-badge-t2" fill="#ff70a6">De 10 € a &gt;300 €/MWh</text>
+    </g>
+    <!-- Isla energética ibérica -->
+    <g transform="translate(195, 425)">
+      <circle r="6" fill="#00f2fe" filter="url(#neon-glow-cyan)" />
+      <rect x="-80" y="10" width="160" height="30" rx="6" fill="rgba(5,19,31,0.92)" stroke="#00f2fe" stroke-width="1.2" />
+      <text x="0" y="28" text-anchor="middle" font-family="var(--f-mono)" font-size="10" fill="#00f2fe" font-weight="700">HUB GNL IBÉRICO (35% UE)</text>
+    </g>
+  </g>
+</svg>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: LABORATORIO DE MICRO-APPS INTERACTIVAS -->
+      <section id="tab-lab" class="tab-panel">
+        <!-- MICRO-APP 1: SIMULADOR INTERACTIVO DE RICARDO (GRETA Y CARLOS) -->
+        <div class="card">
+          <h2>🎛️ Micro-App 1 · Laboratorio Interactivo de David Ricardo: FPP y Frontera de Consumo</h2>
+          <p>
+            Experimenta en vivo con el modelo de <strong>Greta y Carlos</strong> (con las 2.000 horas de clase). Modifica la capacidad productiva máxima de trigo de Greta, el <strong>precio relativo de intercambio (P^*, manzanas por tonelada de trigo)</strong> y el volumen de trigo intercambiado para ver cómo se desplaza la <strong>Frontera Factible de Consumo</strong> y quién se lleva mayor parte del pastel.
+          </p>
+
+          <div class="grid-2" style="align-items:start;">
+            <div class="sim-controls">
+              <div class="preset-btns" style="margin-top:0;margin-bottom:10px;">
+                <button class="preset-btn active" onclick="setRicardoPreset(50, 20, 40, 15)">🍎 Caso Base Clase (P* = 40 M/t)</button>
+                <button class="preset-btn" onclick="setRicardoPreset(50, 20, 35, 15)">⚖️ Reparto Equitativo (P* = 35 M/t)</button>
+              </div>
+
+              <div class="whatif-row" style="margin-top:8px;margin-bottom:14px;">
+                <div class="whatif-label">🔮 ¿Y si…? (Escenarios contrafactuales)</div>
+                <div class="preset-btns" style="margin-top:0;">
+                  <button class="preset-btn whatif" onclick="setRicardoPreset(30, 20, 40, 12)">🌩️ Plaga / Tormenta en el trigo de Greta (50 → 30 t)</button>
+                  <button class="preset-btn whatif" onclick="setRicardoPreset(50, 20, 58, 15)">🚫 Precio fuera del corredor (P* = 58 M/t &gt; 50)</button>
+                  <button class="preset-btn whatif" onclick="setRicardoPreset(50, 20, 20, 15)">🚫 Precio inferior al coste de Greta (P* = 20 M/t)</button>
+                  <button class="preset-btn whatif" onclick="setRicardoPreset(50, 40, 25, 0)">🤝 Igualdad de costes (Sin ventaja comparativa)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>🌾 Máximo Trigo de Greta (con 2.000 h; Manzanas = 1.250)</span>
+                  <span class="control-val" id="val-g-wheat">50 t</span>
+                </div>
+                <input type="range" id="slider-g-wheat" min="25" max="65" step="5" value="50" oninput="updateRicardoSim()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>🌾 Máximo Trigo de Carlos (con 2.000 h; Manzanas = 1.000)</span>
+                  <span class="control-val" id="val-c-wheat">20 t</span>
+                </div>
+                <input type="range" id="slider-c-wheat" min="10" max="40" step="2" value="20" oninput="updateRicardoSim()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>💱 Precio internacional del Trigo (P*, manzanas por 1 t)</span>
+                  <span class="control-val" id="val-price">40 M/t</span>
+                </div>
+                <input type="range" id="slider-price" min="15" max="60" step="1" value="40" oninput="updateRicardoSim()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>🚢 Toneladas de trigo exportadas por Greta a Carlos</span>
+                  <span class="control-val" id="val-trade-t">15 t</span>
+                </div>
+                <input type="range" id="slider-trade-t" min="0" max="25" step="1" value="15" oninput="updateRicardoSim()">
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <svg id="svg-ricardo-sim" viewBox="0 0 540 330" width="100%" style="background:rgba(2,8,16,0.7);border-radius:10px;border:1px solid var(--border-subtle);"></svg>
+
+              <div class="grid-2" style="gap:10px;margin-top:12px;">
+                <div class="stat-box" style="padding:12px;">
+                  <div style="font-size:11.5px;color:var(--text-muted);">Corredor de Costes de Oportunidad</div>
+                  <div id="out-corridor" style="font-family:var(--font-mono);font-size:16px;font-weight:700;color:var(--neon-cyan);margin-top:4px;">25,0 M/t ≤ P* ≤ 50,0 M/t</div>
+                </div>
+                <div class="stat-box" style="padding:12px;">
+                  <div style="font-size:11.5px;color:var(--text-muted);">Cestas finales (vs Autarquía 500,30 y 300,14)</div>
+                  <div id="out-baskets" style="font-family:var(--font-mono);font-size:13.5px;font-weight:600;color:var(--green);margin-top:4px;">Greta: 600M, 35t | Carlos: 400M, 15t</div>
+                </div>
+              </div>
+
+              <div class="evidence-box" style="margin:10px 0 0 0;padding:12px 16px;">
+                <p id="out-ricardo-comment" style="margin-bottom:0;font-size:13.5px;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MICRO-APP 2: CALCULADORA DE CASOS REALES (ALEMANIA-ESPAÑA, CARTUJA, GRETA-CARLOS) -->
+        <div class="card">
+          <h2>🎛️ Micro-App 2 · Analizador de Ventaja Absoluta, Comparativa y Términos de Intercambio (3 Casos)</h2>
+          <p>
+            Selecciona uno de los tres casos de la sesión (o introduce tus propios números de un ejercicio de examen) para obtener al instante la matriz de costes de oportunidad, quién debe especializarse en cada bien y el intervalo de precios relativos.
+          </p>
+
+          <div class="preset-btns" style="margin-bottom:16px;">
+            <button class="preset-btn active" onclick="loadCaseMatrix('auto')">🚗 Caso Noticia: Alemania vs. España (Coches y Maquinaria)</button>
+            <button class="preset-btn" onclick="loadCaseMatrix('islas')">🏝️ Caso CORE / Apuntes: Greta vs. Carlos (Manzanas y Trigo)</button>
+            <button class="preset-btn" onclick="loadCaseMatrix('sevilla')">💻 Caso Sevilla: Hub Cartuja vs. Manufactura Textil</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="sim-controls">
+              <h3 id="mat-title" style="margin-top:0;font-size:18px;color:#fff;">Alemania vs. España (1.000 h de ingeniería)</h3>
+              <table class="data-table" style="margin-top:10px;">
+                <thead>
+                  <tr>
+                    <th>Economía</th>
+                    <th id="mat-good-a">Bien A (Coches compactos)</th>
+                    <th id="mat-good-b">Bien B (Máquinas precisión)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong id="mat-country-1" style="color:var(--neon-cyan)">Alemania</strong></td>
+                    <td><input type="number" id="in-a1" value="100" min="1" style="width:90px;background:#04101c;color:#fff;border:1px solid var(--border-subtle);padding:6px;border-radius:6px;" oninput="calcMatrix()"></td>
+                    <td><input type="number" id="in-b1" value="50" min="1" style="width:90px;background:#04101c;color:#fff;border:1px solid var(--border-subtle);padding:6px;border-radius:6px;" oninput="calcMatrix()"></td>
+                  </tr>
+                  <tr>
+                    <td><strong id="mat-country-2" style="color:var(--gold)">España</strong></td>
+                    <td><input type="number" id="in-a2" value="80" min="1" style="width:90px;background:#04101c;color:#fff;border:1px solid var(--border-subtle);padding:6px;border-radius:6px;" oninput="calcMatrix()"></td>
+                    <td><input type="number" id="in-b2" value="20" min="1" style="width:90px;background:#04101c;color:#fff;border:1px solid var(--border-subtle);padding:6px;border-radius:6px;" oninput="calcMatrix()"></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:0;">
+                💡 <em>Truco para el examen:</em> Puedes escribir cualquier número en las cuatro casillas para comprobar tus propios problemas de ventaja comparativa.
+              </p>
+            </div>
+
+            <div class="sim-controls" id="mat-results-box">
+              <!-- Se rellena dinámicamente -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRESENTACIÓN DE AULA EMBEBIDA -->
+      <section id="tab-aula" class="tab-panel">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <h2 style="margin-bottom:0;">📽️ Presentación Interactiva de Clase · Sesión 2 (15 Diapositivas)</h2>
+            <a class="btn-top gold" href="../presentaciones_html/S02_Especializacion_y_Ventaja_Comparativa.html" target="_blank">
+              ⛶ Abrir en Pestaña Completa (Modo Proyector)
+            </a>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted);">
+            Haz clic dentro de la presentación y usa las teclas <code>→</code> / <code>Espacio</code> para avanzar por cada <em>beat</em> y <code>←</code> para retroceder paso a paso.
+          </p>
+          <div class="deck-frame-wrap">
+            <iframe src="../presentaciones_html/S02_Especializacion_y_Ventaja_Comparativa.html" title="Presentación Sesión 2"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AUTOEVALUACIÓN EN TIEMPO REAL -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="card">
+          <h2>⚡ Preguntas de Autoevaluación en Tiempo Real (Sesión 2)</h2>
+          <p>Comprueba si dominas la distinción entre ventaja absoluta y comparativa, el cálculo del coste de oportunidad y la formación de precios relativos.</p>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">1. Con 2.000 horas, Greta puede producir 1.250 manzanas ó 50 t de trigo, mientras que Carlos puede producir 1.000 manzanas ó 20 t de trigo. ¿Cuál es el coste de oportunidad de producir 1 tonelada de trigo para cada uno?</div>
+          <div class="quiz-options">
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q1-fb')"><strong>A)</strong> 50 manzanas para Greta y 25 manzanas para Carlos</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, true, 'q1-fb')"><strong>B)</strong> 25 manzanas para Greta y 50 manzanas para Carlos</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q1-fb')"><strong>C)</strong> 0,04 manzanas para Greta y 0,02 manzanas para Carlos</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q1-fb')"><strong>D)</strong> Greta no tiene coste de oportunidad porque posee ventaja absoluta</button>
+          </div>
+          <div id="q1-fb" class="quiz-feedback">
+            <strong>✅ ¡Exacto!</strong> Para Greta, producir 1 t de trigo implica dejar de producir 1.250 / 50 = 25 manzanas. Para Carlos, implica renunciar a 1.000 / 20 = 50 manzanas. Como 25 < 50, Greta tiene ventaja comparativa en trigo y Carlos en manzanas.
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">2. En el modelo de Greta y Carlos, ¿cuál de los siguientes precios relativos internacionales (manzanas por tonelada de trigo) permite que AMBOS se beneficien del comercio frente a la autarquía?</div>
+          <div class="quiz-options">
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q2-fb')"><strong>A)</strong> 1 tonelada de trigo = 18 manzanas</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, true, 'q2-fb')"><strong>B)</strong> 1 tonelada de trigo = 38 manzanas</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q2-fb')"><strong>C)</strong> 1 tonelada de trigo = 55 manzanas</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q2-fb')"><strong>D)</strong> Cualquier precio superior a 50 manzanas</button>
+          </div>
+          <div id="q2-fb" class="quiz-feedback">
+            <strong>✅ ¡Muy bien!</strong> El precio de equilibrio debe situarse estrictamente entre los dos precios internos de autarquía (25 M/t ≤ P^* ≤ 50 M/t). A 38 M/t, Greta recibe más de las 25 manzanas que le cuesta producir el trigo, y Carlos paga menos de las 50 manzanas que le costaría fabricarlo en su isla.
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">3. Gráficamente, cuando dos economías se especializan según su ventaja comparativa y comercian libremente, ¿qué ocurre con sus fronteras?</div>
+          <div class="quiz-options">
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q3-fb')"><strong>A)</strong> Se desplaza hacia dentro la Frontera de Posibilidades de Producción (FPP)</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, true, 'q3-fb')"><strong>B)</strong> La FPP de cada isla no cambia, pero la Frontera Factible de Consumo se desplaza hacia fuera, permitiendo consumir en puntos antes inalcanzables</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q3-fb')"><strong>C)</strong> Solo gana el país que tenía ventaja absoluta</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q3-fb')"><strong>D)</strong> Es un juego de suma cero donde lo que uno consume de más el otro lo consume de menos</button>
+          </div>
+          <div id="q3-fb" class="quiz-feedback">
+            <strong>✅ ¡Correcto!</strong> El comercio separa las posibilidades de consumo de las de producción doméstica, desplazando hacia fuera la Frontera de Consumo de ambos participantes.
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">4. ¿Qué mecanismo económico explica que el Parque Científico y Tecnológico Cartuja en Sevilla reúna a 25.000 trabajadores tecnológicos y que la planta de Boeing en Everett sea el mayor edificio del mundo?</div>
+          <div class="quiz-options">
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q4-fb')"><strong>A)</strong> Únicamente la ventaja natural del clima y la calidad del suelo agrícola</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, true, 'q4-fb')"><strong>B)</strong> Las economías de aglomeración (clusters de conocimiento), las economías de escala física y el aprendizaje por la práctica (learning by doing)</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q4-fb')"><strong>C)</strong> El proteccionismo arancelario sobre los componentes importados</button>
+            <button class="quiz-option-btn" onclick="checkQuiz(this, false, 'q4-fb')"><strong>D)</strong> La Ley de rendimientos marginales decrecientes en autarquía</button>
+          </div>
+          <div id="q4-fb" class="quiz-feedback">
+            <strong>✅ ¡Exacto!</strong> Mientras Boeing aprovecha economías de escala internas al concentrar la fabricación física de aeronaves, polos como Cartuja en Sevilla o Silicon Valley aprovechan economías de aglomeración y <em>learning by doing</em> al concentrar talento e ingeniería.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CIERRE EN PAPEL Y EVALUACIÓN -->
+      <section id="tab-evaluacion" class="tab-panel">
+        <div class="card">
+          <h2>✍️ Pregunta de Cierre en Papel · Sesión 2 (Últimos 15 minutos)</h2>
+          <div class="street-hook">
+            <div class="street-hook-title">📝 Enunciado de aula conectado con la Noticia Gancho (una cara de papel, sin dispositivos)</div>
+            <p style="font-size:16px; color:#fff; font-weight:500; margin-bottom:10px;">
+              «Supón que con <strong>1.000 horas de ingeniería</strong>, <strong>Alemania</strong> puede fabricar <strong>100 coches compactos</strong> ó <strong>50 máquinas de precisión</strong>, mientras que <strong>España</strong> con las mismas 1.000 horas puede fabricar <strong>80 coches compactos</strong> ó <strong>20 máquinas de precisión</strong>:
+            </p>
+            <p style="font-size:15.5px; color:var(--text-soft); margin-bottom:0;">
+              1. ¿Qué país tiene <strong>ventaja absoluta</strong> en ambos bienes? Calcula el <strong>coste de oportunidad</strong> de producir 1 máquina de precisión (en términos de coches) en cada país y demuestra con <strong>David Ricardo</strong> por qué a Alemania le interesa especializarse en maquinaria e importar coches fabricados en España.<br>
+              2. Indica entre qué <strong>rango de precios relativos</strong> (coches por máquina) habrá comercio mutuamente beneficioso, y cita una razón de <strong>economías de escala o aprendizaje</strong> vista hoy que refuerce esa especialización española.»
+            </p>
+          </div>
+
+          <div class="grid-3" style="margin-top:16px;">
+            <div class="stat-box">
+              <div style="font-family:var(--font-mono); color:var(--coral); font-weight:700; margin-bottom:6px;">0 PUNTOS · Insuficiente</div>
+              <p style="font-size:13.5px; margin-bottom:0;">No entregado o confunde ventaja absoluta con comparativa sin calcular los costes de oportunidad.</p>
+            </div>
+            <div class="stat-box">
+              <div style="font-family:var(--font-mono); color:var(--neon-cyan); font-weight:700; margin-bottom:6px;">1 PUNTO · Adecuado</div>
+              <p style="font-size:13.5px; margin-bottom:0;">Identifica que Alemania tiene ventaja absoluta en todo y calcula los costes de oportunidad (1 máquina = 2 coches en Alemania vs. 4 coches en España), pero omite el rango de precios o las economías de escala.</p>
+            </div>
+            <div class="stat-box">
+              <div style="font-family:var(--font-mono); color:var(--green); font-weight:700; margin-bottom:6px;">2 PUNTOS · Excelente</div>
+              <p style="font-size:13.5px; margin-bottom:0;">Calcula con exactitud los costes de oportunidad (2 vs. 4 coches/máquina; o 0,5 vs. 0,25 máquinas/coche), fija el corredor de precios (2 ≤ P^* ≤ 4 coches por máquina) y lo vincula con las economías de escala de exportar el 89 % en las plantas españolas.</p>
+            </div>
+          </div>
+
+          <div class="timer-box">
+            <span>⏱️ Temporizador de aula (15 min):</span>
+            <span class="timer-display" id="paper-timer">15:00</span>
+            <button class="btn-top gold" onclick="toggleTimer()" id="btn-timer">▶ Iniciar 15 min</button>
+            <button class="btn-top" onclick="resetTimer()">↺ Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+<script>
+  function switchTab(tabId, btnEl) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btnEl.classList.add('active');
+  }
+
+  /* ── MICRO-APP 1: SIMULADOR DE RICARDO ── */
+  function setRicardoPreset(gWheat, cWheat, price, tradeT) {
+    document.getElementById('slider-g-wheat').value = gWheat;
+    document.getElementById('slider-c-wheat').value = cWheat;
+    document.getElementById('slider-price').value = price;
+    document.getElementById('slider-trade-t').value = tradeT;
+    updateRicardoSim();
+  }
+
+  function updateRicardoSim() {
+    const gM = 1250;
+    const cM = 1000;
+    const gT = parseFloat(document.getElementById('slider-g-wheat').value);
+    const cT = parseFloat(document.getElementById('slider-c-wheat').value);
+    const P  = parseFloat(document.getElementById('slider-price').value);
+    const Q  = parseFloat(document.getElementById('slider-trade-t').value);
+
+    document.getElementById('val-g-wheat').textContent = gT + ' t';
+    document.getElementById('val-c-wheat').textContent = cT + ' t';
+    document.getElementById('val-price').textContent = P + ' M/t';
+    document.getElementById('val-trade-t').textContent = Q + ' t';
+
+    // Costes de oportunidad de 1 t de trigo
+    const ocG = gM / gT;
+    const ocC = cM / cT;
+    const minOC = Math.min(ocG, ocC);
+    const maxOC = Math.max(ocG, ocC);
+
+    document.getElementById('out-corridor').textContent =
+      minOC.toFixed(1).replace('.', ',') + ' M/t ≤ P* ≤ ' + maxOC.toFixed(1).replace('.', ',') + ' M/t';
+
+    // Autarquía base (40%/60% Greta, 30%/70% Carlos)
+    const autGM = 0.4 * gM, autGT = 0.6 * gT;
+    const autCM = 0.3 * cM, autCT = 0.7 * cT;
+
+    // Con especialización (Greta en Trigo si ocG <= ocC)
+    const finalGT = Math.max(0, gT - Q);
+    const finalGM = Q * P;
+    const finalCT = Q;
+    const finalCM = Math.max(0, cM - Q * P);
+
+    document.getElementById('out-baskets').textContent =
+      `Greta: ${Math.round(finalGM)}M, ${finalGT.toFixed(0)}t | Carlos: ${Math.round(finalCM)}M, ${finalCT.toFixed(0)}t`;
+
+    // Dibujar SVG
+    const svg = document.getElementById('svg-ricardo-sim');
+    svg.innerHTML = '';
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 540, H = 330, top = 28, bottom = 42, left = 52, right = 26;
+    const x = m => left + (m / 1350) * (W - left - right);
+    const y = t => top + (68 - t) / 68 * (H - top - bottom);
+
+    function el(tag, attrs, text) {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (text !== undefined) e.textContent = text;
+      svg.appendChild(e);
+      return e;
+    }
+
+    el('line', {x1:left, x2:W-right, y1:y(0), y2:y(0), stroke:'rgba(255,255,255,0.25)', 'stroke-width':1.5});
+    el('line', {x1:left, x2:left, y1:top, y2:y(0), stroke:'rgba(255,255,255,0.25)', 'stroke-width':1.5});
+    [20, 40, 60].forEach(t => {
+      el('line', {x1:left, x2:W-right, y1:y(t), y2:y(t), stroke:'rgba(255,255,255,0.08)', 'stroke-dasharray':'3 5'});
+      el('text', {x:left-8, y:y(t)+4, fill:'#8faec4', 'font-size':11, 'text-anchor':'end'}, t + 't');
+    });
+    [0, 400, 800, 1250].forEach(m => {
+      el('text', {x:x(m), y:H-14, fill:'#8faec4', 'font-size':11, 'text-anchor':'middle'}, m + 'M');
+    });
+
+    // FPP Greta y Carlos
+    el('line', {x1:x(0), y1:y(gT), x2:x(gM), y2:y(0), stroke:'#00f2fe', 'stroke-width':2.5});
+    el('line', {x1:x(0), y1:y(cT), x2:x(cM), y2:y(0), stroke:'#ffbe0b', 'stroke-width':2.5});
+
+    const inCorridor = (P >= minOC && P <= maxOC && Math.abs(ocG - ocC) > 0.1);
+    const lineCol = inCorridor ? '#34d399' : '#fb7185';
+
+    // Frontera de consumo de Greta desde (0, gT) con pendiente P
+    const maxM_G = Math.min(1320, gT * P);
+    const endT_G = gT - maxM_G / P;
+    el('line', {x1:x(0), y1:y(gT), x2:x(maxM_G), y2:y(endT_G), stroke:lineCol, 'stroke-width':2, 'stroke-dasharray':'5 4'});
+
+    // Puntos de consumo
+    el('circle', {cx:x(finalGM), cy:y(finalGT), r:6, fill:lineCol});
+    el('text', {x:x(finalGM)+8, y:y(finalGT)-6, fill:lineCol, 'font-size':11.5, 'font-weight':'bold'}, `Greta (${Math.round(finalGM)}, ${finalGT})`);
+
+    el('circle', {cx:x(finalCM), cy:y(finalCT), r:6, fill:lineCol});
+    el('text', {x:x(finalCM)+8, y:y(finalCT)-6, fill:lineCol, 'font-size':11.5, 'font-weight':'bold'}, `Carlos (${Math.round(finalCM)}, ${finalCT})`);
+
+    const comment = document.getElementById('out-ricardo-comment');
+    if (Math.abs(ocG - ocC) < 0.1) {
+      comment.innerHTML = '⚖️ <strong>Costes de oportunidad idénticos (' + ocG.toFixed(1) + ' M/t):</strong> Las dos FPP son paralelas. No existe ventaja comparativa ni ganancias derivadas de especializarse por diferencias de productividad relativa.';
+    } else if (P < minOC) {
+      comment.innerHTML = '🚫 <strong>Precio demasiado bajo (P* = ' + P + ' &lt; ' + minOC.toFixed(1) + ' M/t):</strong> A Greta producir 1 t de trigo le cuesta renunciar a ' + ocG.toFixed(1) + ' manzanas en su isla; nunca aceptará venderlo a ' + P + ' M/t.';
+    } else if (P > maxOC) {
+      comment.innerHTML = '🚫 <strong>Precio demasiado alto (P* = ' + P + ' &gt; ' + maxOC.toFixed(1) + ' M/t):</strong> A Carlos fabricar su propio trigo le cuesta ' + ocC.toFixed(1) + ' manzanas; se negará a importarlo pagando ' + P + ' M/t.';
+    } else {
+      const gainGM = Math.round(finalGM - autGM), gainGT = (finalGT - autGT).toFixed(1);
+      const gainCM = Math.round(finalCM - autCM), gainCT = (finalCT - autCT).toFixed(1);
+      comment.innerHTML = `✅ <strong>Comercio mutuamente beneficioso (P* = ${P} M/t dentro del corredor):</strong> Frente a la autarquía, Greta gana <strong>${gainGM >= 0 ? '+'+gainGM : gainGM} M y ${gainGT >= 0 ? '+'+gainGT : gainGT} t</strong>, y Carlos gana <strong>${gainCM >= 0 ? '+'+gainCM : gainCM} M y ${gainCT >= 0 ? '+'+gainCT : gainCT} t</strong>.`;
+    }
+  }
+
+  /* ── MICRO-APP 2: ANALIZADOR DE MATRIZ DE COSTES DE OPORTUNIDAD ── */
+  function loadCaseMatrix(mode) {
+    if (mode === 'auto') {
+      document.getElementById('mat-title').textContent = 'Caso Noticia: Alemania vs. España (1.000 h de ingeniería)';
+      document.getElementById('mat-good-a').textContent = 'Coches compactos';
+      document.getElementById('mat-good-b').textContent = 'Máquinas de precisión';
+      document.getElementById('mat-country-1').textContent = 'Alemania';
+      document.getElementById('mat-country-2').textContent = 'España';
+      document.getElementById('in-a1').value = 100;
+      document.getElementById('in-b1').value = 50;
+      document.getElementById('in-a2').value = 80;
+      document.getElementById('in-b2').value = 20;
+    } else if (mode === 'islas') {
+      document.getElementById('mat-title').textContent = 'Caso CORE / Apuntes: Greta vs. Carlos (2.000 h)';
+      document.getElementById('mat-good-a').textContent = 'Manzanas (uds.)';
+      document.getElementById('mat-good-b').textContent = 'Trigo (toneladas)';
+      document.getElementById('mat-country-1').textContent = 'Isla de Greta';
+      document.getElementById('mat-country-2').textContent = 'Isla de Carlos';
+      document.getElementById('in-a1').value = 1250;
+      document.getElementById('in-b1').value = 50;
+      document.getElementById('in-a2').value = 1000;
+      document.getElementById('in-b2').value = 20;
+    } else {
+      document.getElementById('mat-title').textContent = 'Caso Sevilla: Hub Cartuja vs. Manufactura Básica';
+      document.getElementById('mat-good-a').textContent = 'Lotes textiles';
+      document.getElementById('mat-good-b').textContent = 'Proyectos Ingeniería TIC';
+      document.getElementById('mat-country-1').textContent = 'Sevilla (Cartuja)';
+      document.getElementById('mat-country-2').textContent = 'Socio Emergente';
+      document.getElementById('in-a1').value = 600;
+      document.getElementById('in-b1').value = 120;
+      document.getElementById('in-a2').value = 500;
+      document.getElementById('in-b2').value = 25;
+    }
+    calcMatrix();
+  }
+
+  function calcMatrix() {
+    const c1 = document.getElementById('mat-country-1').textContent;
+    const c2 = document.getElementById('mat-country-2').textContent;
+    const gA = document.getElementById('mat-good-a').textContent;
+    const gB = document.getElementById('mat-good-b').textContent;
+
+    const a1 = Math.max(0.01, parseFloat(document.getElementById('in-a1').value) || 1);
+    const b1 = Math.max(0.01, parseFloat(document.getElementById('in-b1').value) || 1);
+    const a2 = Math.max(0.01, parseFloat(document.getElementById('in-a2').value) || 1);
+    const b2 = Math.max(0.01, parseFloat(document.getElementById('in-b2').value) || 1);
+
+    // Costes de oportunidad
+    const ocB1 = a1 / b1; // cuántas uds de A cuesta 1 ud de B en país 1
+    const ocB2 = a2 / b2;
+    const ocA1 = b1 / a1;
+    const ocA2 = b2 / a2;
+
+    const compB = ocB1 < ocB2 ? c1 : c2;
+    const compA = ocA1 < ocA2 ? c1 : c2;
+    const minP = Math.min(ocB1, ocB2).toFixed(2);
+    const maxP = Math.max(ocB1, ocB2).toFixed(2);
+
+    document.getElementById('mat-results-box').innerHTML = `
+      <div style="font-family:var(--font-mono);font-size:12px;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:8px;">
+        Diagnóstico Automático del Modelo de Ricardo
+      </div>
+      <p style="font-size:14.5px;margin-bottom:8px;">
+        • <strong>Coste de oportunidad de 1 ud. de ${gB}:</strong><br>
+        En <strong>${c1}</strong> = <code>${ocB1.toFixed(2)} ${gA}</code> &nbsp;|&nbsp; En <strong>${c2}</strong> = <code>${ocB2.toFixed(2)} ${gA}</code>
+      </p>
+      <p style="font-size:14.5px;margin-bottom:8px;">
+        • <strong>Coste de oportunidad de 1 ud. de ${gA}:</strong><br>
+        En <strong>${c1}</strong> = <code>${ocA1.toFixed(3)} ${gB}</code> &nbsp;|&nbsp; En <strong>${c2}</strong> = <code>${ocA2.toFixed(3)} ${gB}</code>
+      </p>
+      <div class="evidence-box" style="margin:10px 0 0 0;padding:12px 16px;">
+        <p style="margin-bottom:4px;font-size:14px;">
+          🏆 <strong>Especialización óptima:</strong> <strong>${compB}</strong> tiene ventaja comparativa en <strong>${gB}</strong> y <strong>${compA}</strong> tiene ventaja comparativa en <strong>${gA}</strong>.
+        </p>
+        <p style="margin-bottom:0;font-size:14px;color:var(--gold-light);">
+          💱 <strong>Corredor de precios de 1 ud. de ${gB}:</strong> entre <strong>${minP} y ${maxP} unidades de ${gA}</strong>.
+        </p>
+      </div>
+    `;
+  }
+
+  function checkQuiz(btn, isCorrect, fbId) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.quiz-option-btn').forEach(b => { b.classList.remove('correct', 'wrong'); });
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    document.getElementById(fbId).style.display = 'block';
+  }
+
+  let timerSec = 15 * 60;
+  let timerInterval = null;
+  function updateTimerDisplay() {
+    const m = Math.floor(timerSec / 60).toString().padStart(2, '0');
+    const s = (timerSec % 60).toString().padStart(2, '0');
+    document.getElementById('paper-timer').textContent = m + ':' + s;
+  }
+  function toggleTimer() {
+    const btn = document.getElementById('btn-timer');
+    if (timerInterval) {
+      clearInterval(timerInterval); timerInterval = null; btn.textContent = '▶ Reanudar';
+    } else {
+      btn.textContent = '⏸ Pausar';
+      timerInterval = setInterval(() => {
+        if (timerSec > 0) { timerSec--; updateTimerDisplay(); }
+        else { clearInterval(timerInterval); timerInterval = null; btn.textContent = '✔ Tiempo finalizado'; }
+      }, 1000);
+    }
+  }
+  function resetTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    timerSec = 15 * 60; updateTimerDisplay();
+    document.getElementById('btn-timer').textContent = '▶ Iniciar 15 min';
+  }
+
+  function toggleGloss(el) {
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.gloss.open').forEach(g => g.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.gloss')) document.querySelectorAll('.gloss.open').forEach(g => g.classList.remove('open'));
+  });
+
+  updateRicardoSim();
+  calcMatrix();
+</script>
+</body>
+</html>
