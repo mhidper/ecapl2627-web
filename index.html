@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Economía Aplicada · Universidad Pablo de Olavide · Curso 2026-27</title>
-<meta name="description" content="¿De qué vive España y de qué vivirá? Portal del curso: sesiones, lecturas, prácticas y evaluación.">
+<meta name="description" content="Del mundo a España. Portal del curso: sesiones, lecturas, prácticas y evaluación.">
 <!-- GENERADO por _plantilla/construir.py a partir de _plantilla/web/. No editar a mano.
      Para publicar una sesión se edita web/curso.json y se vuelve a montar. -->
 <script>document.documentElement.classList.add('js')</script>
@@ -313,7 +313,9 @@ nav.top a{transition:color .2s}
 .escena-copia h1{font:600 clamp(46px,7.4vw,112px)/.94 var(--f-display);letter-spacing:-.035em;max-width:13ch;margin-top:18px}
 .escena-copia h1 .serif{font-weight:400}
 .escena-copia h2{font:600 clamp(32px,4.6vw,64px)/1 var(--f-display);letter-spacing:-.03em;max-width:16ch;margin-top:14px}
-.escena-sub{margin-top:26px;font:400 15px var(--f-mono);color:var(--suave);letter-spacing:.04em;max-width:60ch}
+.escena-lema{margin-top:18px;font:400 italic clamp(26px,2.8vw,40px)/1.15 var(--f-serif);color:var(--suave)}
+.guia-rot{display:block;margin-bottom:8px;font:600 12px var(--f-mono);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--tenue)}
+.escena-sub{margin-top:24px;font:400 15px var(--f-mono);color:var(--suave);letter-spacing:.04em;max-width:60ch}
 .escena-temas{margin-top:20px;font:400 italic clamp(18px,1.7vw,22px)/1.45 var(--f-serif);color:var(--suave);max-width:46ch}
 .escena-pista{margin-top:38px;display:flex;align-items:center;gap:14px;font:500 12px var(--f-mono);letter-spacing:.16em;
   text-transform:uppercase;color:var(--tenue)}
@@ -385,6 +387,7 @@ section.bloque h2{font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.
 .tema-cab .n{font:600 12px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tenue)}
 .tema-cab.p2 .n{color:var(--tenue)}
 .tema-cab h3{font:600 clamp(22px,2.4vw,30px)/1.1 var(--f-display);letter-spacing:-.02em}
+.tema-cab .tema-apuntes{grid-column:2;margin-top:12px;padding-top:0}
 .tema-cab .relato{grid-column:2;font:400 italic 18px var(--f-serif);color:var(--suave)}
 .rejilla{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
 .tarjeta{background:var(--panel);border:1px solid var(--panel-borde);border-radius:28px;padding:26px 26px 22px;gap:12px;
@@ -466,6 +469,7 @@ footer .wrap{display:block}
   .tema-cab{grid-template-columns:1fr}
   .tema-cab .num-tema{grid-row:auto}
   .tema-cab .relato{grid-column:1}
+  .tema-cab .tema-apuntes{grid-column:1}
 }
 @media (hover:none){.tarjeta:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){
@@ -946,6 +950,7 @@ footer .wrap{display:block}
     <div class="escena-copia c0" id="c0">
       <p class="ceja" id="h-ceja"></p>
       <h1 id="h-titulo"></h1>
+      <p class="escena-lema" id="h-lema"></p>
       <p class="escena-sub" id="h-meta"></p>
       <p class="escena-pista" aria-hidden="true"><span></span>Desliza: el curso empieza en el mundo y termina en España</p>
     </div>
@@ -982,7 +987,8 @@ footer .wrap{display:block}
   <div class="wrap">
     <p class="ceja" data-reveal>El curso en dos miradas</p>
     <h2 data-reveal style="--i:1">Una sola pregunta, cinco <em class="serif">temas</em></h2>
-    <p class="entra" data-reveal style="--i:2">El curso se cuenta como un relato. Cada tema aporta una parte de la respuesta a la pregunta guía, y la última sesión la responde entera.</p>
+    <p class="guia mt2" data-reveal style="--i:2"><span class="guia-rot">Pregunta guía</span><span id="pregunta"></span></p>
+    <p class="entra mt2" data-reveal style="--i:3">El curso se cuenta como un relato. Cada tema aporta una parte de la respuesta a la pregunta guía, y la última sesión la responde entera.</p>
     <div class="partes mt3" id="partes"></div>
   </div>
 </section>
@@ -1019,7 +1025,7 @@ footer .wrap{display:block}
   <div class="wrap">
     <p class="ceja" data-reveal>Enseñanzas básicas</p>
     <h2 data-reveal style="--i:1">Las 16 <em class="serif">sesiones</em></h2>
-    <p class="entra" data-reveal style="--i:2">Cada sesión tiene una presentación de aula, un material de estudio con micro-apps y una lectura que entra en su control. El material se publica conforme avanza el curso.</p>
+    <p class="entra" data-reveal style="--i:2">Lo que se estudia son los apuntes de cada tema, en PDF, que se publican por fascículos conforme avanza el curso. Cada sesión indica qué parte entra en su control y qué lectura de CORE sirve para ampliar.</p>
     <div class="mt3" id="progreso" data-reveal></div>
     <div class="filtros mt3" id="filtros"></div>
     <div id="lista"></div>
@@ -1079,7 +1085,7 @@ footer .wrap{display:block}
 
 <footer>
   <div class="wrap">
-    <div class="cierre"><span class="cierre-marca" id="cierre-marca">¿De qué vivirá?</span></div>
+    <div class="cierre"><span class="cierre-marca" id="cierre-marca">Del mundo a España</span></div>
     <div class="pie-datos">
       <div id="f-prof"></div>
       <div id="f-uni"></div>
@@ -1123,6 +1129,7 @@ window.CURSO = {
  "asignatura": "Economía Aplicada",
  "curso": "2026-27",
  "titulacion": "Grado en Finanzas y Contabilidad · Doble Grado con Derecho · 6 ECTS",
+ "lema": "Del mundo a España",
  "pregunta_guia": "¿De qué vive España y de qué vivirá?",
  "profesor": "Manuel Alej. Hidalgo Pérez",
  "departamento": "Dpto. de Economía, Métodos Cuantitativos e Historia Económica",
@@ -1132,6 +1139,7 @@ window.CURSO = {
  "semana_actual": null,
  "_semana_actual": "Número de semana (1-16) para el aviso de arriba, o null mientras no empiece el curso. Si se pone 'inicio' con la fecha del lunes de la semana 1 (AAAA-MM-DD), se calcula sola.",
  "inicio": null,
+ "_apuntes": "Apuntes por tema, en PDF y por fascículos: en cada tema, \"apuntes\": [{\"titulo\": \"Fascículo 1 · …\", \"pdf\": \"apuntes/T1_F1.pdf\"}]. Las presentaciones (\"pres\") nunca se publican: el portal no las enlaza y publicar.py las excluye.",
  "core_base": "https://books.core-econ.org/the-economy-v1/book/es/text/",
  "partes": {
   "1": {
@@ -1151,33 +1159,38 @@ window.CURSO = {
    "parte": 1,
    "relato": "España vive de comerciar: qué vende, a quién y quién gana o pierde.",
    "control": 1,
-   "control_sesion": 6
+   "control_sesion": 6,
+   "apuntes": []
   },
   "2": {
    "titulo": "Mercados financieros e integración económica",
    "parte": 1,
    "relato": "Comercia dentro de un sistema monetario que no controla.",
    "control": 2,
-   "control_sesion": 9
+   "control_sesion": 9,
+   "apuntes": []
   },
   "3": {
    "titulo": "La dinámica de la producción en España",
    "parte": 2,
    "relato": "Cómo llegó España hasta aquí.",
    "control": 3,
-   "control_sesion": 12
+   "control_sesion": 12,
+   "apuntes": []
   },
   "4": {
    "titulo": "Los factores productivos",
    "parte": 2,
    "relato": "Con qué produce España: personas y capital.",
-   "control": null
+   "control": null,
+   "apuntes": []
   },
   "5": {
    "titulo": "El sector público y las políticas públicas",
    "parte": 2,
    "relato": "Quién paga lo común.",
-   "control": null
+   "control": null,
+   "apuntes": []
   }
  },
  "sesiones": [
@@ -1188,8 +1201,6 @@ window.CURSO = {
    "fecha": "",
    "titulo": "¿De qué vive España? Grandes rasgos del comercio mundial",
    "epi": "Presentación del curso · 1.1",
-   "pres": "presentaciones_html/S01_De_que_vive_Espana_v2.html",
-   "estudio": "material_estudio/S01_Material_Estudio.html",
    "core": {
     "cap": 18,
     "sec": "18.1–18.2",
@@ -1204,8 +1215,6 @@ window.CURSO = {
    "fecha": "",
    "titulo": "Especialización y ventaja comparativa",
    "epi": "1.2",
-   "pres": "presentaciones_html/S02_Especializacion_y_Ventaja_Comparativa_v2.html",
-   "estudio": "material_estudio/S02_Material_Estudio.html",
    "core": {
     "cap": 18,
     "sec": "18.3–18.4",
@@ -1220,8 +1229,6 @@ window.CURSO = {
    "fecha": "",
    "titulo": "Dotación de factores: quién gana y quién pierde",
    "epi": "1.3 · 1.3.1",
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 18,
     "sec": "18.5–18.6",
@@ -1236,8 +1243,6 @@ window.CURSO = {
    "fecha": "",
    "titulo": "Ganadores y perdedores en el tiempo. Globalización y desglobalización",
    "epi": "1.3.2 · 1.4",
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 18,
     "sec": "18.7–18.9",
@@ -1253,8 +1258,6 @@ window.CURSO = {
    "titulo": "Políticas comerciales e integración económica",
    "epi": "1.5 · 1.6",
    "epd": 1,
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 18,
     "sec": "18.10–18.12",
@@ -1270,8 +1273,6 @@ window.CURSO = {
    "titulo": "La otra cara del comercio: balanza de pagos, patrón oro y Bretton Woods",
    "epi": "2.1",
    "control": 1,
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 17,
     "sec": "17.1–17.4",
@@ -1287,8 +1288,6 @@ window.CURSO = {
    "titulo": "Crisis financieras internacionales",
    "epi": "2.2",
    "epd": 2,
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 17,
     "sec": "17.5–17.8",
@@ -1303,8 +1302,6 @@ window.CURSO = {
    "fecha": "",
    "titulo": "La Gran Recesión y la crisis del euro, vistas desde fuera",
    "epi": "2.3 · Cierre de la Parte I",
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 17,
     "sec": "17.9–17.12",
@@ -1321,8 +1318,6 @@ window.CURSO = {
    "epi": "3.1 Etapas",
    "control": 2,
    "epd": 3,
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 1,
     "sec": "1.1–1.6",
@@ -1337,8 +1332,6 @@ window.CURSO = {
    "fecha": "",
    "titulo": "Determinantes del crecimiento y cambio estructural",
    "epi": "3.1 · 3.2",
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 16,
     "sec": "16.1–16.6",
@@ -1354,8 +1347,6 @@ window.CURSO = {
    "titulo": "Ciclos y desequilibrios: 2008 visto desde dentro",
    "epi": "3.3",
    "epd": 4,
-   "pres": null,
-   "estudio": null,
    "core": {
     "cap": 17,
     "sec": "17.9–17.12",
@@ -1371,8 +1362,6 @@ window.CURSO = {
    "titulo": "Capital humano (I): demografía y educación",
    "epi": "4.1",
    "control": 3,
-   "pres": null,
-   "estudio": null,
    "lectura": "El texto del tema 4.1, primera parte. Pirámide de población, envejecimiento y capital humano como dotación de factores."
   },
   {
@@ -1383,8 +1372,6 @@ window.CURSO = {
    "titulo": "Capital humano (II): el mercado de trabajo",
    "epi": "4.1",
    "epd": 5,
-   "pres": null,
-   "estudio": null,
    "lectura": "El texto del tema 4.1, segunda parte. Paro, temporalidad y quién soportó el ajuste de 2010-2014."
   },
   {
@@ -1395,8 +1382,6 @@ window.CURSO = {
    "titulo": "Capital físico y tecnológico: el enigma de la productividad",
    "epi": "4.2",
    "epd": 6,
-   "pres": null,
-   "estudio": null,
    "lectura": "El texto del tema 4.2. Por qué las empresas exportadoras son más productivas y dónde está el enigma de la productividad española."
   },
   {
@@ -1406,8 +1391,6 @@ window.CURSO = {
    "fecha": "",
    "titulo": "Sector público: funciones, estructura e ingresos",
    "epi": "5.1 · 5.2 · 5.3",
-   "pres": null,
-   "estudio": null,
    "lectura": "El texto de los temas 5.1 a 5.3. Estructura de ingresos y por qué las economías abiertas tienen Estados más grandes."
   },
   {
@@ -1418,8 +1401,6 @@ window.CURSO = {
    "titulo": "Gasto, deuda y pensiones. Cierre del curso",
    "epi": "5.3 · ¿De qué vive España y de qué vivirá?",
    "epd": 7,
-   "pres": null,
-   "estudio": null,
    "lectura": "El texto del tema 5.3. Gasto, deuda heredada de 2008 y pensiones. Y la respuesta a la pregunta guía del curso."
   }
  ],
@@ -1662,13 +1643,14 @@ let TL = null;   // la línea del tiempo, para recorrerla con la rueda
 
 /* ── Cabecera (la escena de entrada) ── */
 const UNI = C.universidad.split(' · ')[0];
-$('#h-ceja').textContent = `${C.asignatura} · ${UNI} · Curso ${C.curso}`;
-$('#h-titulo').innerHTML = (function(q){
-  // La pregunta guía con su última palabra en serie y el salto donde se parte el pensamiento
-  const m = q.match(/^(.*\s)(\S+?)([?¿!.]*)$/);
-  let h = m ? esc(m[1]) + '<em class="serif">' + esc(m[2]) + '</em>' + esc(m[3]) : esc(q);
-  return h.replace(' y de ', '<br>y de ');
-})(C.pregunta_guia);
+$('#h-ceja').textContent = `${UNI} · Curso ${C.curso}`;
+// Titular: el nombre de la asignatura, con su segunda palabra en serie
+$('#h-titulo').innerHTML = (function(t){
+  const m = t.match(/^(.*\s)(\S+)$/);
+  return m ? esc(m[1]) + '<em class="serif">' + esc(m[2]) + '</em>' : esc(t);
+})(C.asignatura);
+$('#h-lema').textContent = C.lema || '';
+$('#pregunta').textContent = C.pregunta_guia;
 $('#h-meta').textContent = C.titulacion;
 $('#f-prof').innerHTML = `<b>${esc(C.profesor)}</b><br>${esc(C.departamento)}<br>Despacho ${esc(C.despacho)} · <a href="mailto:${esc(C.correo)}">${esc(C.correo)}</a>`;
 $('#f-uni').innerHTML = `${esc(C.universidad)}<br>Curso ${esc(C.curso)}`;
@@ -1696,8 +1678,7 @@ $('#cifras-hero').innerHTML = [
     ${epd ? `<p class="nota mt1">Y la práctica EPD ${epd.n}: ${esc(epd.formato.toLowerCase())}.</p>` : ''}
     <div class="acciones" id="ahora-acc"></div></div>`;
   const acc = caja.querySelector('#ahora-acc');
-  acc.appendChild(boton(s.pres, 'Presentación', 'oro'));
-  acc.appendChild(boton(s.estudio, 'Estudio y micro-apps', 'cian'));
+  apuntesDe(C.temas[s.tema]).forEach(b => acc.appendChild(b));
 })();
 
 /* ── Las dos miradas ── */
@@ -1715,6 +1696,14 @@ $('#cifras-hero').innerHTML = [
   });
 })();
 
+/* ── Apuntes del tema: fascículos en PDF. Las presentaciones nunca se enlazan ── */
+function apuntesDe(t){
+  const fs = (t && t.apuntes) || [];
+  if (!fs.length) return [el('span', 'btn no', 'Apuntes · en preparación')];
+  return fs.map((f, i) => { const a = el('a', 'btn ' + (i ? 'cian' : 'oro'), f.titulo || 'Apuntes'); a.href = f.pdf; a.target = '_blank'; a.rel = 'noopener'; return a; });
+}
+const temaListo = n => ((C.temas[n] || {}).apuntes || []).length > 0;
+
 /* ── Botones ── */
 function boton(href, txt, cls){
   if (!href){ const b = el('span', 'btn no', txt + ' · en preparación'); return b; }
@@ -1723,10 +1712,10 @@ function boton(href, txt, cls){
 
 /* ── Progreso ── */
 (function(){
-  const pub = C.sesiones.filter(s => s.pres || s.estudio).length, tot = C.sesiones.length;
+  const pub = Object.keys(C.temas).filter(temaListo).length, tot = Object.keys(C.temas).length;
   const d = $('#progreso');
   d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline">
-      <span class="nota">${pub} de ${tot} sesiones con material publicado</span>
+      <span class="nota">${pub} de ${tot} temas con apuntes publicados</span>
       <span class="mono" style="color:var(--ok);font-weight:600">${Math.round(pub/tot*100)} %</span>
     </div><div class="barra-curso"><i style="width:${pub/tot*100}%"></i></div>`;
 })();
@@ -1739,6 +1728,7 @@ function boton(href, txt, cls){
     const cab = el('div', 'tema-cab' + (t.parte == 2 ? ' p2' : ''));
     cab.innerHTML = `<span class="num-tema" aria-hidden="true">${String(n).padStart(2,'0')}</span><div><span class="n">Tema ${n} · Parte ${t.parte == 1 ? 'I' : 'II'}</span><h3>${esc(t.titulo)}</h3></div><span class="relato">${esc(t.relato)}</span>`;
     cab.setAttribute('data-reveal', '');
+    const ap = el('div', 'acciones tema-apuntes'); apuntesDe(t).forEach(b => ap.appendChild(b)); cab.appendChild(ap);
     bloque.appendChild(cab);
     const rej = el('div', 'rejilla');
     C.sesiones.filter(s => s.tema == n).forEach(s => rej.appendChild(tarjeta(s, t)));
@@ -1748,13 +1738,13 @@ function boton(href, txt, cls){
 })();
 
 function tarjeta(s, tema){
-  const lista = !!(s.pres || s.estudio);
+  const lista = temaListo(s.tema);
   const c = el('div', 'tarjeta' + (lista ? ' lista' : ''));
   c.setAttribute('data-reveal', ''); c.style.setProperty('--i', (s.s - 1) % 3);
   if (SEM === s.sem) c.style.borderColor = 'var(--borde-oro)';
   const alto = el('div', 'alto');
   alto.innerHTML = `<span class="cod">S${String(s.s).padStart(2,'0')} · ${s.fecha ? esc(s.fecha) : 'Semana ' + s.sem}</span>
-    <span class="estado">${lista ? 'Publicada' : 'Por llegar'}</span>`;
+    <span class="estado">${lista ? 'Con apuntes' : 'Por llegar'}</span>`;
   c.appendChild(alto);
   c.appendChild(el('h4', '', s.titulo));
   c.appendChild(el('p', 'epi', s.epi));
@@ -1772,8 +1762,6 @@ function tarjeta(s, tema){
     c.appendChild(l);
   }
   const acc = el('div', 'acciones');
-  acc.appendChild(boton(s.pres, 'Presentación', 'oro'));
-  acc.appendChild(boton(s.estudio, 'Estudio y micro-apps', 'cian'));
   if (s.core){
     const a = el('a', 'btn verde', `CORE cap. ${s.core.cap} · ${s.core.sec}`);
     a.href = C.core_base + s.core.cap + '.html'; a.target = '_blank'; a.rel = 'noopener';
@@ -1816,7 +1804,7 @@ function tarjeta(s, tema){
 /* ── Línea del tiempo de tres carriles ── */
 (function(){
   const EV = C.linea_tiempo, caja = $('#tl'), tip = $('#tl-tip');
-  const publicadas = new Set(C.sesiones.filter(s => s.pres || s.estudio).map(s => s.s));
+  const publicadas = new Set(C.sesiones.filter(s => temaListo(s.tema)).map(s => s.s));
   const A0 = 1862, A1 = 2028, W = 2700, H = 300, L = 24, ALTO = 78;
   const x = a => L + (a - A0) / (A1 - A0) * (W - L - 40);
   const yC = l => 32 + l * ALTO;
@@ -2065,12 +2053,12 @@ function drive(elm, render){ let ult = -1;
   });
 })();
 
-/* ── Cierre: la pregunta ocupa exactamente el ancho ── */
+/* ── Cierre: el lema ocupa exactamente el ancho ── */
 (function(){
   const m = $('#cierre-marca');
-  const q = C.pregunta_guia.split(' y ').pop() || C.pregunta_guia;  // «de qué vivirá?»
-  const mm = q.match(/^(.*\s)(\S+?)([?!.]*)$/);
-  m.innerHTML = '¿' + (mm ? esc(mm[1].charAt(0).toUpperCase() + mm[1].slice(1)) + '<em>' + esc(mm[2]) + '</em>' + esc(mm[3]) : esc(q));
+  // El lema, con su última palabra en serie
+  const mm = (C.lema || C.asignatura).match(/^(.*\s)(\S+?)([.!?]*)$/);
+  m.innerHTML = mm ? esc(mm[1]) + '<em>' + esc(mm[2]) + '</em>' + esc(mm[3]) : esc(C.lema || C.asignatura);
   const ajusta = () => { m.style.fontSize = '100px'; const disp = m.parentElement.clientWidth;
     const nat = m.offsetWidth; if (nat > 0) m.style.fontSize = (100 * disp / nat * 0.995) + 'px'; };
   ajusta(); document.fonts && document.fonts.ready.then(ajusta);
