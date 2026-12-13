@@ -485,6 +485,18 @@ footer .wrap{display:block}
   .tl-escena.pin{height:auto!important}
 }
 
+/* ── Modo profesor (web/profesor.js) ── */
+.prof-solo{display:none}
+.es-prof .prof-solo{display:block}
+.es-prof .prof-solo.bloque{background:linear-gradient(90deg,rgba(212,162,78,.10),transparent 70%);border-left:3px solid var(--oro)}
+[data-prof-boton]{color:var(--oro)!important}
+#prof-dialogo{background:#0b253a;color:var(--tinta);border:1px solid rgba(212,162,78,.5);border-radius:14px;padding:28px 30px;width:min(420px,90vw)}
+#prof-dialogo::backdrop{background:rgba(3,10,18,.72)}
+#prof-dialogo h3{font:600 22px var(--f-display);margin:8px 0 16px}
+#prof-dialogo input{width:100%;font:16px var(--f-texto);padding:12px;border-radius:10px;border:1px solid rgba(143,174,196,.3);background:#06182a;color:var(--tinta)}
+.prof-err{color:var(--oro);min-height:1.2em;font-size:14px;margin:10px 0 0}
+.prof-bot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+
 </style>
 </head>
 <body>
@@ -697,6 +709,7 @@ footer .wrap{display:block}
       <li><a href="#sesiones">Sesiones</a></li>
       <li><a href="#practicas">Prácticas</a></li>
       <li><a href="#evaluacion">Evaluación</a></li>
+      <li><a href="#" data-prof-boton>Profesor</a></li>
     </ul>
   </div>
   <i class="nav-progreso" id="nav-progreso" aria-hidden="true"></i>
@@ -1619,6 +1632,108 @@ window.CURSO = {
   }
  ]
 };
+window.LLAVE = {"_": "Generado por _plantilla/profesor.py. No contiene nada secreto.", "sal": "M6EDtW72h1lsbVqar22Ajw==", "iteraciones": 600000, "prueba": {"iv": "1JY8RyjESlzLwSxd", "ct": "cYk8k6xATs5FyC1HJRRUSd0P5uYGkN4wTcoS6GyRUy7EYRwMhs9RoVwg5OXa"}};
+</script>
+<script>
+/* Modo profesor de la web del curso.
+ *
+ * La web es pública (GitHub Pages). Lo que solo ven los profesores viaja CIFRADO (AES-GCM, clave
+ * derivada de la contraseña con PBKDF2) y se descifra en el navegador. La contraseña nunca sale del
+ * ordenador: se guarda la clave derivada en este navegador hasta que se pulsa «Salir».
+ * window.LLAVE (sal, iteraciones y un texto de prueba cifrado) la pone construir.py.
+ */
+const PROF = (() => {
+  const K = 'ecapl_prof';
+  const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const b64e = u => btoa(String.fromCharCode(...u));
+  const L = window.LLAVE;
+
+  async function clave() {
+    let raw; try { raw = localStorage.getItem(K); } catch (e) { return null; }
+    if (!raw || !L) return null;
+    return crypto.subtle.importKey('raw', b64d(raw), 'AES-GCM', false, ['decrypt']);
+  }
+  async function descifra(key, iv, ct) {
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct));
+  }
+  async function entrar(pw) {
+    if (!L) return false;
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: b64d(L.sal), iterations: L.iteraciones }, base, 256));
+    const key = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+    try { await descifra(key, b64d(L.prueba.iv), b64d(L.prueba.ct)); } catch (e) { return false; }
+    try { localStorage.setItem(K, b64e(bits)); } catch (e) {}
+    return true;
+  }
+  async function activo() {
+    const key = await clave();
+    if (!key) return false;
+    try { await descifra(key, b64d(L.prueba.iv), b64d(L.prueba.ct)); return true; }
+    catch (e) { try { localStorage.removeItem(K); } catch (x) {} return false; }   // la contraseña cambió
+  }
+  function salir() { try { localStorage.removeItem(K); } catch (e) {} location.reload(); }
+
+  // Abre un archivo cifrado (.bin: 12 bytes de IV + texto cifrado) como página en otra pestaña.
+  async function abre(ruta, boton) {
+    const win = window.open('', '_blank');           // se abre ya para que el navegador no lo bloquee
+    const txt = boton ? boton.textContent : '';
+    if (boton) boton.textContent = 'Abriendo…';
+    try {
+      const key = await clave();
+      const buf = new Uint8Array(await (await fetch(ruta, { cache: 'no-cache' })).arrayBuffer());
+      const html = await descifra(key, buf.slice(0, 12), buf.slice(12));
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      if (win) win.location = url; else location.href = url;
+    } catch (e) {
+      if (win) win.close();
+      alert('No se ha podido abrir. Vuelve a entrar como profesor.');
+    } finally { if (boton) boton.textContent = txt; }
+  }
+
+  // Diálogo de acceso
+  function pideClave() {
+    let d = document.getElementById('prof-dialogo');
+    if (!d) {
+      d = document.createElement('dialog');
+      d.id = 'prof-dialogo';
+      d.innerHTML = `<form method="dialog" class="prof-form">
+        <p class="ceja oro">Acceso de profesores</p>
+        <h3>Contraseña del profesorado</h3>
+        <input type="password" id="prof-pw" autocomplete="current-password" required>
+        <p class="prof-err" id="prof-err"></p>
+        <div class="prof-bot"><button type="button" class="btn cian" id="prof-no">Cancelar</button><button class="btn oro" id="prof-si">Entrar</button></div>
+      </form>`;
+      document.body.appendChild(d);
+      d.querySelector('#prof-no').onclick = () => d.close();
+      d.querySelector('form').onsubmit = async ev => {
+        ev.preventDefault();
+        const ok = await entrar(d.querySelector('#prof-pw').value);
+        if (ok) { d.close(); location.reload(); }
+        else d.querySelector('#prof-err').textContent = 'Contraseña incorrecta.';
+      };
+    }
+    d.showModal();
+    d.querySelector('#prof-pw').value = '';
+    d.querySelector('#prof-err').textContent = '';
+    d.querySelector('#prof-pw').focus();
+  }
+
+  // Botón «Profesor» / «Salir» en la barra, y clase en <html> para mostrar lo que es de profesor.
+  async function inicia() {
+    const si = await activo();
+    document.documentElement.classList.toggle('es-prof', si);
+    document.querySelectorAll('[data-prof-boton]').forEach(b => {
+      b.textContent = si ? 'Salir del modo profesor' : 'Profesor';
+      b.onclick = ev => { ev.preventDefault(); si ? salir() : pideClave(); };
+    });
+    document.dispatchEvent(new CustomEvent('prof', { detail: si }));
+    return si;
+  }
+  return { inicia, abre, activo };
+})();
+document.addEventListener('DOMContentLoaded', () => PROF.inicia());
+
 </script>
 <script>
 /* Portal del curso · se dibuja entero desde CURSO (web/curso.json).
@@ -1762,6 +1877,8 @@ function tarjeta(s, tema){
     c.appendChild(l);
   }
   const acc = el('div', 'acciones');
+  const esp = el('a', 'btn oro', 'Espacio de la sesión');
+  esp.href = `sesion/S${String(s.s).padStart(2,'0')}.html`; acc.appendChild(esp);
   if (s.core){
     const a = el('a', 'btn verde', `CORE cap. ${s.core.cap} · ${s.core.sec}`);
     a.href = C.core_base + s.core.cap + '.html'; a.target = '_blank'; a.rel = 'noopener';
