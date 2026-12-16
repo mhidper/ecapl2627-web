@@ -279,6 +279,9 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
 .ap-mar{fill:transparent;cursor:pointer}
 .ap-mapa path{fill:#1d4462;stroke:rgba(5,19,31,.9);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;
   transition:transform 1.1s cubic-bezier(.5,0,.15,1),fill .8s ease,opacity .8s ease}
+.ap-fantasmas{pointer-events:none;opacity:0;transition:opacity .8s ease}
+.ap-mapa.activo .ap-fantasmas{opacity:1}
+.ap-mapa .ap-fantasmas path{fill:rgba(29,68,98,.22);stroke:rgba(143,174,196,.28);stroke-width:.6;cursor:default;transition:none}
 .ap-mapa path.sin-datos{fill:#163449;cursor:default}
 .ap-mapa.activo path.sin-datos{opacity:.08}
 .ap-mapa path.sel{fill:var(--tinta)!important;stroke:var(--tinta);stroke-width:2;filter:drop-shadow(0 0 6px rgba(238,244,248,.85))}
@@ -597,7 +600,7 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
   </div>
 
   <div class="ap-pie">
-    <p class="ap-fuente">Fuentes: comercio de bienes de 2024, CEPII BACI (HS22, v. 202601); PIB de 2024, Banco Mundial (el de Taiwán, a partir del Banco Central de la R. de China); distancias, CEPII GeoDist (ponderadas por población). Cartograma no contiguo (Olson, 1976): cada país conserva su forma y su sitio, y su área pasa a ser proporcional a su peso; el que más pesa por unidad de superficie mantiene su tamaño. Los microestados no sirven de referencia.</p>
+    <p class="ap-fuente">Fuentes: comercio de bienes de 2024, CEPII BACI (HS22, v. 202601); PIB de 2024, Banco Mundial (el de Taiwán, a partir del Banco Central de la R. de China); distancias, CEPII GeoDist (ponderadas por población). Cartograma no contiguo (Olson, 1976): cada país conserva su forma y su sitio, y su área pasa a ser proporcional a su peso; detrás queda su silueta a tamaño real. Los pocos que pesan más de lo que cabe en su territorio se quedan a su tamaño real.</p>
     <p class="ap-autor"><span class="sello">mh</span>© 2026 Manuel Alej. Hidalgo Pérez · elaboración propia</p>
   </div>
 </div></section>
@@ -615,15 +618,20 @@ const svg = $('svg'), mapa = $('mapa'), tip = $('tip'), panel = $('panel'), sel 
 const SMIN = 0.03;
 // Cartograma no contiguo de Olson (1976): cada socio, en su sitio y con su forma, encoge hasta que
 // su área es proporcional a su peso. La escala común se fija para que los socios, juntos, ocupen
-// una parte de su superficie real (LLENO); los pocos que pesan más de lo que cabe en su territorio
-// (vecinos pequeños, microestados) se quedan a su tamaño real y no crecen, para no tapar a nadie.
-const LLENO = 0.25;
+// una parte pequeña de su superficie real (LLENO), de modo que casi ninguno toque el tope; los pocos
+// que pesan más de lo que cabe en su territorio se quedan a su tamaño real y no crecen. Detrás queda
+// la silueta tenue de cada país a tamaño real, para que el mapa se lea aunque los socios encojan.
+const LLENO = 0.06;
 const fmt = (x, d = 1) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = x => (x >= 0.1 ? fmt(x, 1) : x > 0 ? '<0,1' : '0') + ' %';
 const par = (i, j) => { if (i > j) [i, j] = [j, i]; return i * N - i * (i + 1) / 2 + (j - i - 1); };
 
 const idx = {}; P.forEach((p, i) => idx[p.iso] = i);
 const caminos = [...svg.querySelectorAll('path[data-iso]')];
+const fondo = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+fondo.setAttribute('class', 'ap-fantasmas'); fondo.setAttribute('aria-hidden', 'true');
+caminos.forEach(el => { const c = el.cloneNode(); c.removeAttribute('data-iso'); c.removeAttribute('data-es'); c.removeAttribute('data-name'); fondo.appendChild(c); });
+svg.querySelector('.ap-mar').after(fondo);
 const porIso = {};
 caminos.forEach(el => {
   const iso = el.dataset.iso.toUpperCase();
