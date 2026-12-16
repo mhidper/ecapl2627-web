@@ -271,8 +271,6 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
 .ap-elige select{font:500 15px var(--f-texto);color:var(--tinta);background:rgba(5,19,31,.6);border:1px solid var(--linea);
   border-radius:10px;padding:9px 12px;min-width:210px}
 .ap-normal{font:600 14px var(--f-texto);color:var(--suave);background:none;border:1px solid var(--linea);border-radius:10px;padding:9px 14px;cursor:pointer}
-.ap-sep[aria-pressed="true"]{color:var(--tinta);border-color:var(--suave);background:rgba(238,244,248,.08)}
-.ap-sep::before{content:'○ ';color:var(--tenue)}.ap-sep[aria-pressed="true"]::before{content:'● ';color:var(--oro)}
 .ap-normal:hover{color:var(--tinta);border-color:var(--suave)}
 
 .ap-reja{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
@@ -340,7 +338,7 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
 <header class="ap-cab"><div class="wrap">
   <p class="ceja">Micro-app · S01 · La ley de gravedad del comercio</p>
   <h1>¿Con quién <em class="serif">debería</em> comerciar cada país?</h1>
-  <p class="entra">Pincha en un país. Sus socios crecen en proporción a su peso y los demás casi desaparecen. Compara lo que predice la gravedad (tamaño y cercanía) con el comercio que de verdad hubo en 2024.</p>
+  <p class="entra">Pincha en un país. Su primer socio conserva su tamaño y los demás encogen según lo que pesan a su lado; los que apenas cuentan casi desaparecen. Compara lo que predice la gravedad (tamaño y cercanía) con el comercio que de verdad hubo en 2024.</p>
 </div></header>
 
 <section class="ap-zona"><div class="wrap">
@@ -350,7 +348,6 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
       <button role="radio" data-modo="real" aria-checked="false"><i class="pt real"></i>El comercio real</button>
     </div>
     <label class="ap-elige"><span>País</span><select id="pais" aria-label="Elegir país"><option value="">— elige —</option></select></label>
-    <button class="ap-normal ap-sep" id="separar" aria-pressed="true">Separar países</button>
     <button class="ap-normal" id="normal">Mapa normal</button>
   </div>
 
@@ -600,7 +597,7 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
   </div>
 
   <div class="ap-pie">
-    <p class="ap-fuente">Fuentes: comercio de bienes de 2024, CEPII BACI (HS22, v. 202601); PIB de 2024, Banco Mundial (el de Taiwán, a partir del Banco Central de la R. de China); distancias, CEPII GeoDist (ponderadas por población). Los socios se dibujan con un área proporcional a su peso, con un tope para que se vean los pequeños.</p>
+    <p class="ap-fuente">Fuentes: comercio de bienes de 2024, CEPII BACI (HS22, v. 202601); PIB de 2024, Banco Mundial (el de Taiwán, a partir del Banco Central de la R. de China); distancias, CEPII GeoDist (ponderadas por población). Cada país conserva su forma y su sitio: el primer socio mantiene su tamaño y el área de los demás se reduce en la misma proporción que su peso respecto a él.</p>
     <p class="ap-autor"><span class="sello">mh</span>© 2026 Manuel Alej. Hidalgo Pérez · elaboración propia</p>
   </div>
 </div></section>
@@ -615,7 +612,7 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
 const D = window.DATOS, P = D.paises, N = P.length;
 const $ = id => document.getElementById(id);
 const svg = $('svg'), mapa = $('mapa'), tip = $('tip'), panel = $('panel'), sel = $('pais');
-const K = 0.8, SMIN = 0.04, SMAX = 4.5;     // área ∝ peso; tope para que los pequeños no tapen el mapa
+const SMIN = 0.03;   // el primer socio conserva su tamaño; el resto encoge: área ∝ peso relativo a él
 const fmt = (x, d = 1) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = x => (x >= 0.1 ? fmt(x, 1) : x > 0 ? '<0,1' : '0') + ' %';
 const par = (i, j) => { if (i > j) [i, j] = [j, i]; return i * N - i * (i + 1) / 2 + (j - i - 1); };
@@ -629,7 +626,6 @@ caminos.forEach(el => {
   else el.classList.add('sin-datos');
   el.removeAttribute('data-name');
 });
-const AREF = P.reduce((a, p) => a + p.area, 0);
 
 // cuotas de cada socio para el país i, en los dos modos (suman 100)
 function cuotas(i){
@@ -642,83 +638,37 @@ function cuotas(i){
     t[j] = D.comercio[k]; T += t[j];
   }
   for (let j = 0; j < N; j++){ g[j] = 100 * g[j] / G; t[j] = T ? 100 * t[j] / T : 0; }
-  return { grav: g, real: t, total: T };
+  return { grav: g, real: t, total: T, max: { grav: Math.max(...g), real: Math.max(...t) } };
 }
 
-let actual = null, modo = 'grav', C = null, separar = true;
-
-// Separa los países agrandados para que no se tapen: cada país es un rectángulo (su caja,
-// escalada desde su centro y algo encogida porque las siluetas no llenan la caja); los que se
-// solapan se empujan por el lado más corto y un muelle tira de cada uno hacia su sitio real.
-function despega(esc){
-  const n = P.length, dx = new Float64Array(n), dy = new Float64Array(n);
-  const R = P.map((p, j) => {
-    const s = esc[j], [x0, y0, x1, y1] = p.caja, f = 0.42 * s;
-    return { l: p.cx + (x0 - p.cx) * f * 2, r: p.cx + (x1 - p.cx) * f * 2,
-             t: p.cy + (y0 - p.cy) * f * 2, b: p.cy + (y1 - p.cy) * f * 2,
-             m: j === actual ? 1e12 : p.area * s * s };
-  });
-  const vivos = [...R.keys()].filter(j => esc[j] > 0.15 && R[j].r - R[j].l > 0.5);
-  for (let it = 0; it < 260; it++){
-    let mueve = 0;
-    for (let a = 0; a < vivos.length; a++){
-      const i = vivos[a], A = R[i];
-      for (let b = a + 1; b < vivos.length; b++){
-        const j = vivos[b], B = R[j];
-        const ox = Math.min(A.r + dx[i], B.r + dx[j]) - Math.max(A.l + dx[i], B.l + dx[j]);
-        if (ox <= 0) continue;
-        const oy = Math.min(A.b + dy[i], B.b + dy[j]) - Math.max(A.t + dy[i], B.t + dy[j]);
-        if (oy <= 0) continue;
-        const wi = B.m / (A.m + B.m), wj = 1 - wi;     // se mueve más el que pesa menos
-        if (ox < oy){
-          const sg = (A.l + A.r + 2 * dx[i]) < (B.l + B.r + 2 * dx[j]) ? -1 : 1, d = ox * 0.5;
-          dx[i] += sg * d * wi; dx[j] -= sg * d * wj;
-        } else {
-          const sg = (A.t + A.b + 2 * dy[i]) < (B.t + B.b + 2 * dy[j]) ? -1 : 1, d = oy * 0.5;
-          dy[i] += sg * d * wi; dy[j] -= sg * d * wj;
-        }
-        mueve++;
-      }
-    }
-    for (const j of vivos){
-      dx[j] *= 0.97; dy[j] *= 0.97;                              // muelle hacia su sitio
-      const A = R[j];                                            // y sin salirse del mapa
-      if (A.r - A.l < 1580){ dx[j] = Math.max(10 - A.l, Math.min(1590 - A.r, dx[j])); }
-      if (A.b - A.t < 880){ dy[j] = Math.max(10 - A.t, Math.min(890 - A.b, dy[j])); }
-    }
-    if (!mueve) break;
-  }
-  return [dx, dy];
-}
+let actual = null, modo = 'grav', C = null;
 const COLOR = { grav: [212, 162, 78], real: [94, 194, 198] };
 const BASE = [29, 68, 98];
 
+
 function pinta(){
   mapa.classList.toggle('activo', actual !== null);
-  const orden = [], esc = new Float64Array(N).fill(1);
+  const orden = [];
   caminos.forEach(el => {
     if (!('i' in el.dataset)) return;
     const j = +el.dataset.i, p = P[j];
     let s = 1, fill = null;
     if (actual !== null && j !== actual){
-      const c = C[modo][j];
-      s = Math.min(SMAX, Math.max(SMIN, Math.sqrt(K * (c / 100) * AREF / p.area)));
-      const m = Math.max(...C[modo]);
+      const c = C[modo][j], m = C.max[modo];
+      s = Math.max(SMIN, Math.sqrt(c / m));
       const a = Math.pow(c / m, 0.45);
       fill = `rgb(${BASE.map((b, n) => Math.round(b + (COLOR[modo][n] - b) * a)).join(',')})`;
     }
     orden.push([j === actual ? 1e9 : s, el]);
-    el._s = s; el._fill = fill; esc[j] = s;
+    el._s = s; el._fill = fill;
     el.classList.toggle('sel', j === actual);
   });
-  // los que más pesan, encima (sin interrumpir la transición: el cambio va en el siguiente fotograma)
+  // los que más pesan, encima (el cambio de tamaño va en el siguiente fotograma para que se anime)
   orden.sort((a, b) => a[0] - b[0]).forEach(([, el]) => svg.appendChild(el));
-  const [dx, dy] = actual !== null && separar ? despega(esc) : [new Float64Array(N), new Float64Array(N)];
   requestAnimationFrame(() => caminos.forEach(el => {
     if (!('i' in el.dataset)) return;
-    const j = +el.dataset.i, p = P[j];
-    el.style.transform = el._s === 1 && !dx[j] && !dy[j] ? ''
-      : `translate(${(p.cx + dx[j]).toFixed(1)}px,${(p.cy + dy[j]).toFixed(1)}px) scale(${el._s.toFixed(3)}) translate(${-p.cx}px,${-p.cy}px)`;
+    const p = P[+el.dataset.i];
+    el.style.transform = el._s === 1 ? '' : `translate(${p.cx}px,${p.cy}px) scale(${el._s.toFixed(3)}) translate(${-p.cx}px,${-p.cy}px)`;
     el.style.fill = el._fill || '';
   }));
   panelPinta();
@@ -797,8 +747,7 @@ document.querySelectorAll('.ap-modo button').forEach(b => b.onclick = () => {
   .forEach(i => sel.add(new Option(P[i].nombre, P[i].iso)));
 sel.onchange = () => elige(sel.value ? idx[sel.value] : null);
 $('normal').onclick = () => elige(null);
-const bs = $('separar');
-bs.onclick = () => { separar = !separar; bs.setAttribute('aria-pressed', separar); pinta(); };
+
 panel.dataset.inicio = panel.innerHTML;
 
 // ?pais=ESP&modo=real abre directamente un país (para enlazar desde las diapositivas)
