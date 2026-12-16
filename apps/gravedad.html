@@ -338,7 +338,7 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
 <header class="ap-cab"><div class="wrap">
   <p class="ceja">Micro-app · S01 · La ley de gravedad del comercio</p>
   <h1>¿Con quién <em class="serif">debería</em> comerciar cada país?</h1>
-  <p class="entra">Pincha en un país. Su primer socio conserva su tamaño y los demás encogen según lo que pesan a su lado; los que apenas cuentan casi desaparecen. Compara lo que predice la gravedad (tamaño y cercanía) con el comercio que de verdad hubo en 2024.</p>
+  <p class="entra">Pincha en un país. Cada socio encoge en su sitio hasta ocupar un área proporcional a su peso en el comercio de ese país: los que apenas cuentan casi desaparecen. Compara lo que predice la gravedad (tamaño y cercanía) con el comercio que de verdad hubo en 2024.</p>
 </div></header>
 
 <section class="ap-zona"><div class="wrap">
@@ -597,7 +597,7 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
   </div>
 
   <div class="ap-pie">
-    <p class="ap-fuente">Fuentes: comercio de bienes de 2024, CEPII BACI (HS22, v. 202601); PIB de 2024, Banco Mundial (el de Taiwán, a partir del Banco Central de la R. de China); distancias, CEPII GeoDist (ponderadas por población). Cada país conserva su forma y su sitio: el primer socio mantiene su tamaño y el área de los demás se reduce en la misma proporción que su peso respecto a él.</p>
+    <p class="ap-fuente">Fuentes: comercio de bienes de 2024, CEPII BACI (HS22, v. 202601); PIB de 2024, Banco Mundial (el de Taiwán, a partir del Banco Central de la R. de China); distancias, CEPII GeoDist (ponderadas por población). Cartograma no contiguo (Olson, 1976): cada país conserva su forma y su sitio, y su área pasa a ser proporcional a su peso; el que más pesa por unidad de superficie mantiene su tamaño. Los microestados no sirven de referencia.</p>
     <p class="ap-autor"><span class="sello">mh</span>© 2026 Manuel Alej. Hidalgo Pérez · elaboración propia</p>
   </div>
 </div></section>
@@ -612,7 +612,12 @@ body.pagina-app{background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 70%,v
 const D = window.DATOS, P = D.paises, N = P.length;
 const $ = id => document.getElementById(id);
 const svg = $('svg'), mapa = $('mapa'), tip = $('tip'), panel = $('panel'), sel = $('pais');
-const SMIN = 0.03;   // el primer socio conserva su tamaño; el resto encoge: área ∝ peso relativo a él
+const SMIN = 0.03;
+// Cartograma no contiguo de Olson (1976): cada socio, en su sitio y con su forma, encoge hasta que
+// su área es proporcional a su peso. La escala común se fija para que los socios, juntos, ocupen
+// una parte de su superficie real (LLENO); los pocos que pesan más de lo que cabe en su territorio
+// (vecinos pequeños, microestados) se quedan a su tamaño real y no crecen, para no tapar a nadie.
+const LLENO = 0.12;
 const fmt = (x, d = 1) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = x => (x >= 0.1 ? fmt(x, 1) : x > 0 ? '<0,1' : '0') + ' %';
 const par = (i, j) => { if (i > j) [i, j] = [j, i]; return i * N - i * (i + 1) / 2 + (j - i - 1); };
@@ -638,7 +643,15 @@ function cuotas(i){
     t[j] = D.comercio[k]; T += t[j];
   }
   for (let j = 0; j < N; j++){ g[j] = 100 * g[j] / G; t[j] = T ? 100 * t[j] / T : 0; }
-  return { grav: g, real: t, total: T, max: { grav: Math.max(...g), real: Math.max(...t) } };
+  const ref = v => {               // densidad de referencia: Σ área·min(1, dens/ref) = LLENO·Σ área
+    let A = 0; P.forEach((p, j) => { if (j !== i) A += p.area; });
+    const ocupa = r => P.reduce((a, p, j) => a + (j === i ? 0 : p.area * Math.min(1, v[j] / p.area / r)), 0);
+    let lo = 1e-12, hi = 1e3;
+    for (let k = 0; k < 60; k++){ const m = Math.sqrt(lo * hi); ocupa(m) > LLENO * A ? lo = m : hi = m; }
+    return hi;
+  };
+  return { grav: g, real: t, total: T, max: { grav: Math.max(...g), real: Math.max(...t) },
+           ref: { grav: ref(g), real: ref(t) } };
 }
 
 let actual = null, modo = 'grav', C = null;
@@ -655,7 +668,7 @@ function pinta(){
     let s = 1, fill = null;
     if (actual !== null && j !== actual){
       const c = C[modo][j], m = C.max[modo];
-      s = Math.max(SMIN, Math.sqrt(c / m));
+      s = Math.min(1, Math.max(SMIN, Math.sqrt(c / p.area / C.ref[modo])));
       const a = Math.pow(c / m, 0.45);
       fill = `rgb(${BASE.map((b, n) => Math.round(b + (COLOR[modo][n] - b) * a)).join(',')})`;
     }
