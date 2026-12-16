@@ -617,7 +617,7 @@ const SMIN = 0.03;
 // su área es proporcional a su peso. La escala común se fija para que los socios, juntos, ocupen
 // una parte de su superficie real (LLENO); los pocos que pesan más de lo que cabe en su territorio
 // (vecinos pequeños, microestados) se quedan a su tamaño real y no crecen, para no tapar a nadie.
-const LLENO = 0.12;
+const LLENO = 0.25;
 const fmt = (x, d = 1) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = x => (x >= 0.1 ? fmt(x, 1) : x > 0 ? '<0,1' : '0') + ' %';
 const par = (i, j) => { if (i > j) [i, j] = [j, i]; return i * N - i * (i + 1) / 2 + (j - i - 1); };
