@@ -497,6 +497,9 @@ footer .wrap{display:block}
 .prof-err{color:var(--oro);min-height:1.2em;font-size:14px;margin:10px 0 0}
 .prof-bot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 
+/* Enlaces que de momento solo ve el profesorado (p. ej., fichas de EPD aún no abiertas) */
+.prof-solo-i{display:none}.es-prof .prof-solo-i{display:inline-flex}.es-prof .no-prof{display:none}
+
 </style>
 </head>
 <body>
@@ -1230,10 +1233,10 @@ window.CURSO = {
    "epi": "1.2",
    "core": {
     "cap": 18,
-    "sec": "18.3–18.4",
-    "titulo": "Ventaja comparativa y especialización"
+    "sec": "18.4–18.5",
+    "titulo": "La especialización y los beneficios del comercio entre naciones"
    },
-   "lectura": "El texto del tema 1.2 y las secciones 18.3 y 18.4 de CORE. Hay que saber calcular costes de oportunidad en papel y decir entre qué precios ganan los dos países."
+   "lectura": "El texto del tema 1.2 y las secciones 18.4 y 18.5 de CORE. Hay que saber calcular costes de oportunidad en papel y decir entre qué precios ganan los dos países."
   },
   {
    "s": 3,
@@ -1244,10 +1247,10 @@ window.CURSO = {
    "epi": "1.3 · 1.3.1",
    "core": {
     "cap": 18,
-    "sec": "18.5–18.6",
-    "titulo": "Cadenas globales de valor"
+    "sec": "18.6",
+    "titulo": "Ganadores y perdedores del comercio y la especialización"
    },
-   "lectura": "El texto del tema 1.3 y las secciones 18.5 y 18.6 de CORE. Heckscher-Ohlin y Stolper-Samuelson: quién gana y quién pierde dentro de cada país."
+   "lectura": "El texto del tema 1.3 y la sección 18.6 de CORE. Heckscher-Ohlin y Stolper-Samuelson: quién gana y quién pierde dentro de cada país."
   },
   {
    "s": 4,
@@ -1259,7 +1262,7 @@ window.CURSO = {
    "core": {
     "cap": 18,
     "sec": "18.7–18.9",
-    "titulo": "Ganadores y perdedores del comercio"
+    "titulo": "Ganadores a largo plazo, migración y antiglobalización"
    },
    "lectura": "El texto de los temas 1.3.2 y 1.4 y las secciones 18.7 a 18.9 de CORE. Costes de ajuste, oleadas de globalización y comercio intraindustrial."
   },
@@ -1273,10 +1276,10 @@ window.CURSO = {
    "epd": 1,
    "core": {
     "cap": 18,
-    "sec": "18.10–18.12",
-    "titulo": "Política comercial e integración"
+    "sec": "18.10",
+    "titulo": "Comercio y crecimiento"
    },
-   "lectura": "El texto de los temas 1.5 y 1.6 y las secciones 18.10 a 18.12 de CORE. Hay que saber dibujar los efectos de un arancel sobre excedentes, recaudación y pérdida irrecuperable."
+   "lectura": "El texto de los temas 1.5 y 1.6 y la sección 18.10 de CORE. Hay que saber dibujar los efectos de un arancel sobre excedentes, recaudación y pérdida irrecuperable."
   },
   {
    "s": 6,
@@ -1423,7 +1426,8 @@ window.CURSO = {
    "sem": 5,
    "contenido": "¿En qué es buena España? Predecir su ventaja comparativa con Ricardo y Heckscher-Ohlin y contrastarla con el índice de Balassa. El mito del aceite.",
    "formato": "Predicción y contraste",
-   "ficha": null
+   "ficha": "epd/EPD1.html",
+   "solo_prof": true
   },
   {
    "n": 2,
@@ -1914,7 +1918,9 @@ function tarjeta(s, tema){
   $('#t-epd').innerHTML = C.epd.map((e, i) => `<li data-reveal style="--i:${i % 3}">
       <div class="n">${String(e.n).padStart(2,'0')}<small>Semana ${e.sem}</small></div>
       <div><span class="formato">${esc(e.formato)}</span><p>${esc(e.contenido)}</p></div>
-      <div>${e.ficha ? `<a class="btn oro" href="${esc(e.ficha)}">Ver ficha</a>` : '<span class="nota">Ficha en preparación</span>'}</div>
+      <div>${!e.ficha ? '<span class="nota">Ficha en preparación</span>'
+        : e.solo_prof ? `<span class="nota no-prof">Ficha en preparación</span><a class="btn oro prof-solo-i" href="${esc(e.ficha)}">Ver ficha · profesor</a>`
+        : `<a class="btn oro" href="${esc(e.ficha)}">Ver ficha</a>`}</div>
     </li>`).join('');
 })();
 

@@ -494,6 +494,9 @@ footer .wrap{display:block}
 .prof-err{color:var(--oro);min-height:1.2em;font-size:14px;margin:10px 0 0}
 .prof-bot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 
+/* Enlaces que de momento solo ve el profesorado (p. ej., fichas de EPD aún no abiertas) */
+.prof-solo-i{display:none}.es-prof .prof-solo-i{display:inline-flex}.es-prof .no-prof{display:none}
+
 /* Espacio de cada sesión (sesion/SXX.html) y modo profesor */
 .pagina-sesion main{padding-top:64px}
 .ses-cab h1{font:600 clamp(32px,4.4vw,58px)/1.05 var(--f-display);letter-spacing:-.02em;margin:14px 0 12px;max-width:22ch}
@@ -534,7 +537,7 @@ footer .wrap{display:block}
 
 <section class="bloque"><div class="wrap">
   <p class="ceja">Micro-apps</p><h2>Para <em class="serif">experimentar</em></h2>
-  <p class="entra">Las micro-apps de la sesión, para repetir en casa lo que se hace en clase. En preparación.</p>
+  <p class="entra">Para repetir en casa lo que se hace en clase.</p><div class="acciones mt2"><a class="btn cian" href="../apps/gravedad.html">La gravedad del comercio</a></div>
 </div></section>
 
 <section class="bloque"><div class="wrap">
