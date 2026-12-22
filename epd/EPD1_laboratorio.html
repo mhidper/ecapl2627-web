@@ -1376,7 +1376,7 @@ const LAB = (() => {
   const borra = k => { const kk = `lab_${C.epd}_${k}`; delete mem[kk]; try { localStorage.removeItem(kk); } catch (e) {} };
 
   /* ── Apertura ────────────────────────────────────────────────────── */
-  async function esProfesor() { try { return !!(window.PROF && await PROF.activo()); } catch (e) { return false; } }
+  async function esProfesor() { try { return typeof PROF !== 'undefined' && !!(await PROF.activo()); } catch (e) { return false; } }
   async function abierto() {
     if (await esProfesor()) return { si: true, prof: true };
     if (!C.apertura) return { si: false, cuando: null };
